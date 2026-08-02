@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Neighbourhood Health England: Invariant Architecture and Contracting Options</title>
+<script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
+<script class="remove">
+var respecConfig = { specStatus: "unofficial", shortName: "neighbourhood-health-options",
+  editors: [{ name: "[Editor]" }], publishDate: "2026-08-01", license: "cc-by",
+  lint: false, xref: false, logos: [] };
+</script>
+<style>
+body { max-width: 62em; }
+table.def { border-collapse: collapse; margin: .6em 0 1em; width: 100%; }
+table.def th { text-align: left; vertical-align: top; width: 17em; background: #f7f8f9;
+  padding: .35em .7em; border: 1px solid #dfe3e6; font-weight: 600; }
+table.def td { padding: .35em .7em; border: 1px solid #dfe3e6; }
+table.simple { border-collapse: collapse; margin: 1em 0; font-size: .9em; }
+table.simple th, table.simple td { border: 1px solid #dfe3e6; padding: .35em .6em; text-align: left;
+  vertical-align: top; }
+table.simple thead th { background: #f7f8f9; }
+dfn { font-style: normal; }
+</style>
+<script type="application/ld+json">
+{
+ "model": "Neighbourhood Health England: Invariant Architecture and Contracting Options",
+ "elements": [
+  {
+   "id": "VS-01",
+   "type": "ValueStream",
+   "name": "Stay Well"
+  },
+  {
+   "id": "VS-02",
+   "type": "ValueStream",
+   "name": "Identify Emerging Need"
+  },
+  {
+   "id": "VS-03",
+   "type": "ValueStream",
+   "name": "Access and Navigate Support"
+  },
+  {
+   "id": "VS-04",
+   "type": "ValueStream",
+   "name": "Coordinate Complex Care"
+  },
+  {
+   "id": "VS-05",
+   "type": "ValueStream",
+   "name": "Recover and Remain Independent"
+  },
+  {
+   "id": "VS-06",
+   "type": "ValueStream",
+   "name": "Respond to Urgent Deterioration"
+  },
+  {
+   "id": "VS-07",
+   "type": "ValueStream",
+   "name": "Learn and Improve"
+  },
+  {
+   "id": "CAP-01",
+   "type": "Capability",
+   "name": "Population Health Management"
+  },
+  {
+   "id": "CAP-02",
+   "type": "Capability",
+   "name": "Population Attribution and Footprint Definition"
+  },
+  {
+   "id": "CAP-03",
+   "type": "Capability",
+   "name": "Access, Triage and Navigation"
+  },
+  {
+   "id": "CAP-04",
+   "type": "Capability",
+   "name": "Holistic Assessment and Personalised Care Planning"
+  },
+  {
+   "id": "CAP-05",
+   "type": "Capability",
+   "name": "Proactive and Anticipatory Care"
+  },
+  {
+   "id": "CAP-06",
+   "type": "Capability",
+   "name": "Multidisciplinary Care Coordination"
+  },
+  {
+   "id": "CAP-07",
+   "type": "Capability",
+   "name": "Urgent Neighbourhood Response"
+  },
+  {
+   "id": "CAP-08",
+   "type": "Capability",
+   "name": "Medicines Optimisation"
+  },
+  {
+   "id": "CAP-09",
+   "type": "Capability",
+   "name": "Specialist and Diagnostic Integration"
+  },
+  {
+   "id": "CAP-10",
+   "type": "Capability",
+   "name": "Community Partnership and Co-production"
+  },
+  {
+   "id": "CAP-11",
+   "type": "Capability",
+   "name": "Safeguarding and Statutory Duty Discharge"
+  },
+  {
+   "id": "CAP-12",
+   "type": "Capability",
+   "name": "Outcomes Management and Improvement"
+  },
+  {
+   "id": "CAP-13",
+   "type": "Capability",
+   "name": "Contract Management and Incentive Distribution"
+  },
+  {
+   "id": "CAP-14",
+   "type": "Capability",
+   "name": "Provider Resilience and Fill-In Delivery"
+  },
+  {
+   "id": "CAP-15",
+   "type": "Capability",
+   "name": "Shared Digital and Data Services"
+  },
+  {
+   "id": "INF-01",
+   "type": "BusinessObject",
+   "name": "Person"
+  },
+  {
+   "id": "INF-02",
+   "type": "BusinessObject",
+   "name": "Household"
+  },
+  {
+   "id": "INF-03",
+   "type": "BusinessObject",
+   "name": "Neighbourhood"
+  },
+  {
+   "id": "INF-04",
+   "type": "BusinessObject",
+   "name": "Population"
+  },
+  {
+   "id": "INF-05",
+   "type": "BusinessObject",
+   "name": "Cohort"
+  },
+  {
+   "id": "INF-06",
+   "type": "BusinessObject",
+   "name": "Need"
+  },
+  {
+   "id": "INF-07",
+   "type": "BusinessObject",
+   "name": "Risk Score"
+  },
+  {
+   "id": "INF-08",
+   "type": "BusinessObject",
+   "name": "Inequality Measure"
+  },
+  {
+   "id": "INF-09",
+   "type": "BusinessObject",
+   "name": "Community Asset"
+  },
+  {
+   "id": "INF-10",
+   "type": "BusinessObject",
+   "name": "Assessment"
+  },
+  {
+   "id": "INF-11",
+   "type": "BusinessObject",
+   "name": "Goal"
+  },
+  {
+   "id": "INF-12",
+   "type": "BusinessObject",
+   "name": "Care Plan"
+  },
+  {
+   "id": "INF-13",
+   "type": "BusinessObject",
+   "name": "Task"
+  },
+  {
+   "id": "INF-14",
+   "type": "BusinessObject",
+   "name": "Referral"
+  },
+  {
+   "id": "INF-15",
+   "type": "BusinessObject",
+   "name": "Encounter"
+  },
+  {
+   "id": "INF-16",
+   "type": "BusinessObject",
+   "name": "Service"
+  },
+  {
+   "id": "INF-17",
+   "type": "BusinessObject",
+   "name": "Provider"
+  },
+  {
+   "id": "INF-18",
+   "type": "BusinessObject",
+   "name": "Contract"
+  },
+  {
+   "id": "INF-19",
+   "type": "BusinessObject",
+   "name": "Budget and Resource Allocation"
+  },
+  {
+   "id": "INF-20",
+   "type": "BusinessObject",
+   "name": "Outcome Measure"
+  },
+  {
+   "id": "INF-21",
+   "type": "BusinessObject",
+   "name": "Metadata"
+  },
+  {
+   "id": "INF-22",
+   "type": "BusinessObject",
+   "name": "Attribution Rule"
+  },
+  {
+   "id": "SVC-01",
+   "type": "ApplicationService",
+   "name": "Shared Record Retrieval"
+  },
+  {
+   "id": "SVC-02",
+   "type": "ApplicationService",
+   "name": "Structured Messaging"
+  },
+  {
+   "id": "SVC-03",
+   "type": "ApplicationService",
+   "name": "Directory and Routing"
+  },
+  {
+   "id": "SVC-04",
+   "type": "ApplicationService",
+   "name": "Shared Workflow and Task Management"
+  },
+  {
+   "id": "SVC-05",
+   "type": "ApplicationService",
+   "name": "Population Analytics and Segmentation"
+  },
+  {
+   "id": "SVC-06",
+   "type": "ApplicationService",
+   "name": "Citizen Access"
+  },
+  {
+   "id": "SVC-07",
+   "type": "ApplicationService",
+   "name": "Identity and Access Management"
+  },
+  {
+   "id": "SVC-08",
+   "type": "ApplicationService",
+   "name": "Terminology and Metadata Services"
+  },
+  {
+   "id": "REQ-01",
+   "type": "Requirement",
+   "name": "Consistent Identity"
+  },
+  {
+   "id": "REQ-02",
+   "type": "Requirement",
+   "name": "Lawful Access"
+  },
+  {
+   "id": "REQ-03",
+   "type": "Requirement",
+   "name": "Clinical Safety"
+  },
+  {
+   "id": "REQ-04",
+   "type": "Requirement",
+   "name": "Referral Closure"
+  },
+  {
+   "id": "REQ-05",
+   "type": "Requirement",
+   "name": "Plan Versioning"
+  },
+  {
+   "id": "REQ-06",
+   "type": "Requirement",
+   "name": "Provenance and Lineage"
+  },
+  {
+   "id": "REQ-07",
+   "type": "Requirement",
+   "name": "Outcome Definition Stability"
+  },
+  {
+   "id": "REQ-08",
+   "type": "Requirement",
+   "name": "Audit"
+  },
+  {
+   "id": "REQ-09",
+   "type": "Requirement",
+   "name": "Incident Management"
+  },
+  {
+   "id": "REQ-10",
+   "type": "Requirement",
+   "name": "Business Continuity"
+  },
+  {
+   "id": "REQ-11",
+   "type": "Requirement",
+   "name": "Supplier Assurance"
+  },
+  {
+   "id": "ROL-ICB",
+   "type": "BusinessActor",
+   "name": "Integrated Care Board"
+  },
+  {
+   "id": "ROL-HWB",
+   "type": "BusinessActor",
+   "name": "Health and Wellbeing Board"
+  },
+  {
+   "id": "ROL-MNP",
+   "type": "BusinessRole",
+   "name": "Multi-Neighbourhood Provider"
+  },
+  {
+   "id": "ROL-SNP",
+   "type": "BusinessRole",
+   "name": "Single Neighbourhood Provider"
+  },
+  {
+   "id": "ROL-INT",
+   "type": "BusinessRole",
+   "name": "Integrated Neighbourhood Team"
+  },
+  {
+   "id": "ROL-GP",
+   "type": "BusinessActor",
+   "name": "Core GP Contractor"
+  },
+  {
+   "id": "ROL-PCN",
+   "type": "BusinessActor",
+   "name": "Primary Care Network"
+  },
+  {
+   "id": "ROL-LA",
+   "type": "BusinessActor",
+   "name": "Local Authority"
+  },
+  {
+   "id": "ROL-PROV",
+   "type": "BusinessActor",
+   "name": "Other Statutory and Independent Providers"
+  },
+  {
+   "id": "ROL-IHO",
+   "type": "BusinessActor",
+   "name": "Integrated Health Organisation"
+  },
+  {
+   "id": "CON-GMS",
+   "type": "Contract",
+   "name": "Core GP Contract (GMS, PMS, APMS)"
+  },
+  {
+   "id": "CON-DES",
+   "type": "Contract",
+   "name": "Network Contract Directed Enhanced Service (PCN DES)"
+  },
+  {
+   "id": "CON-SNP",
+   "type": "Contract",
+   "name": "SNP Contract (direct)"
+  },
+  {
+   "id": "CON-MNP",
+   "type": "Contract",
+   "name": "MNP Contract"
+  },
+  {
+   "id": "CON-SUB",
+   "type": "Contract",
+   "name": "Mandated SNP Subcontract from MNP"
+  },
+  {
+   "id": "CON-EXIST",
+   "type": "Contract",
+   "name": "Existing Community, Acute and Wider NHS Contracts"
+  },
+  {
+   "id": "CON-LA",
+   "type": "Contract",
+   "name": "Local Authority Commissioned Services and Agreements"
+  },
+  {
+   "id": "OPT-A",
+   "type": "Grouping",
+   "name": "Neighbourhood Option 1: Vary the current PCN DES"
+  },
+  {
+   "id": "OPT-B",
+   "type": "Grouping",
+   "name": "Neighbourhood Option 2: Commission SNPs directly"
+  },
+  {
+   "id": "OPT-C",
+   "type": "Grouping",
+   "name": "Neighbourhood Option 3 with MNP Option 1: MNP coordination model"
+  },
+  {
+   "id": "OPT-D",
+   "type": "Grouping",
+   "name": "Neighbourhood Option 3 with MNP Option 2: MNP lead provider model"
+  }
+ ],
+ "relationships": [
+  {
+   "type": "Realization",
+   "source": "CAP-01",
+   "target": "VS-01",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-10",
+   "target": "VS-01",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-05",
+   "target": "VS-01",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-01",
+   "target": "VS-02",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-02",
+   "target": "VS-02",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-05",
+   "target": "VS-02",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-03",
+   "target": "VS-03",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-02",
+   "target": "VS-03",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-10",
+   "target": "VS-03",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-04",
+   "target": "VS-04",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-06",
+   "target": "VS-04",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-08",
+   "target": "VS-04",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-11",
+   "target": "VS-04",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-04",
+   "target": "VS-05",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-06",
+   "target": "VS-05",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-09",
+   "target": "VS-05",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-07",
+   "target": "VS-06",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-06",
+   "target": "VS-06",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-09",
+   "target": "VS-06",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-12",
+   "target": "VS-07",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-01",
+   "target": "VS-07",
+   "option": ""
+  },
+  {
+   "type": "Realization",
+   "source": "CAP-13",
+   "target": "VS-07",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-04",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-05",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-06",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-07",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-08",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-01",
+   "target": "INF-09",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-02",
+   "target": "INF-03",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-02",
+   "target": "INF-04",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-02",
+   "target": "INF-22",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-02",
+   "target": "INF-21",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-03",
+   "target": "INF-01",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-03",
+   "target": "INF-14",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-03",
+   "target": "INF-15",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-03",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-04",
+   "target": "INF-10",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-04",
+   "target": "INF-11",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-04",
+   "target": "INF-12",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-04",
+   "target": "INF-06",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-05",
+   "target": "INF-05",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-05",
+   "target": "INF-07",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-05",
+   "target": "INF-12",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-05",
+   "target": "INF-15",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-06",
+   "target": "INF-12",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-06",
+   "target": "INF-13",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-06",
+   "target": "INF-14",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-06",
+   "target": "INF-02",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-07",
+   "target": "INF-14",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-07",
+   "target": "INF-15",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-07",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-07",
+   "target": "INF-13",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-08",
+   "target": "INF-15",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-08",
+   "target": "INF-12",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-08",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-09",
+   "target": "INF-14",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-09",
+   "target": "INF-15",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-09",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-09",
+   "target": "INF-17",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-10",
+   "target": "INF-09",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-10",
+   "target": "INF-03",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-10",
+   "target": "INF-02",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-11",
+   "target": "INF-01",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-11",
+   "target": "INF-02",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-11",
+   "target": "INF-10",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-12",
+   "target": "INF-20",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-12",
+   "target": "INF-08",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-12",
+   "target": "INF-21",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-12",
+   "target": "INF-22",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-13",
+   "target": "INF-18",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-13",
+   "target": "INF-19",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-13",
+   "target": "INF-17",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-13",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-14",
+   "target": "INF-17",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-14",
+   "target": "INF-18",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-14",
+   "target": "INF-16",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-15",
+   "target": "INF-21",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-15",
+   "target": "INF-22",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-15",
+   "target": "INF-01",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CAP-15",
+   "target": "INF-20",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-01",
+   "target": "CAP-04",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-01",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-01",
+   "target": "CAP-07",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-02",
+   "target": "CAP-03",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-02",
+   "target": "CAP-09",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-02",
+   "target": "CAP-08",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-03",
+   "target": "CAP-03",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-03",
+   "target": "CAP-07",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-04",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-04",
+   "target": "CAP-05",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-05",
+   "target": "CAP-01",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-05",
+   "target": "CAP-02",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-05",
+   "target": "CAP-12",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-06",
+   "target": "CAP-03",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-06",
+   "target": "CAP-04",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-06",
+   "target": "CAP-10",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-07",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-07",
+   "target": "CAP-04",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-07",
+   "target": "CAP-15",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-08",
+   "target": "CAP-12",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-08",
+   "target": "CAP-02",
+   "option": ""
+  },
+  {
+   "type": "Serving",
+   "source": "SVC-08",
+   "target": "CAP-15",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-01",
+   "target": "INF-01",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-01",
+   "target": "CAP-02",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-02",
+   "target": "SVC-07",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-02",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-03",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-03",
+   "target": "CAP-07",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-04",
+   "target": "INF-14",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-04",
+   "target": "CAP-09",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-05",
+   "target": "INF-12",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-05",
+   "target": "CAP-04",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-06",
+   "target": "INF-21",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-06",
+   "target": "CAP-12",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-07",
+   "target": "INF-20",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-07",
+   "target": "CAP-12",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-08",
+   "target": "SVC-07",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-08",
+   "target": "CAP-13",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-09",
+   "target": "CAP-06",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-09",
+   "target": "CAP-14",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-10",
+   "target": "CAP-14",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-10",
+   "target": "SVC-08",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-11",
+   "target": "CAP-15",
+   "option": ""
+  },
+  {
+   "type": "Influence",
+   "source": "REQ-11",
+   "target": "CAP-13",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-GMS",
+   "target": "ROL-GP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-DES",
+   "target": "ROL-PCN",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-DES",
+   "target": "ROL-GP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-SNP",
+   "target": "ROL-SNP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-SNP",
+   "target": "ROL-ICB",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-MNP",
+   "target": "ROL-MNP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-MNP",
+   "target": "ROL-ICB",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-SUB",
+   "target": "ROL-MNP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-SUB",
+   "target": "ROL-SNP",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-EXIST",
+   "target": "ROL-PROV",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-EXIST",
+   "target": "ROL-ICB",
+   "option": ""
+  },
+  {
+   "type": "Association",
+   "source": "CON-LA",
+   "target": "ROL-LA",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-A",
+   "target": "CON-GMS",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-A",
+   "target": "CON-DES",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-A",
+   "target": "CON-EXIST",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-A",
+   "target": "CON-LA",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-B",
+   "target": "CON-GMS",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-B",
+   "target": "CON-SNP",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-B",
+   "target": "CON-EXIST",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-B",
+   "target": "CON-LA",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-C",
+   "target": "CON-GMS",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-C",
+   "target": "CON-MNP",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-C",
+   "target": "CON-SUB",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-C",
+   "target": "CON-EXIST",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-C",
+   "target": "CON-LA",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-D",
+   "target": "CON-GMS",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-D",
+   "target": "CON-MNP",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-D",
+   "target": "CON-SUB",
+   "option": ""
+  },
+  {
+   "type": "Aggregation",
+   "source": "OPT-D",
+   "target": "CON-LA",
+   "option": ""
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-01",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-01",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-01",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-01",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-02",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-02",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-02",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-02",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PCN",
+   "target": "CAP-03",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-03",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-03",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-03",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-04",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-04",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-04",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-04",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PCN",
+   "target": "CAP-05",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-05",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-05",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-05",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-06",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-06",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-06",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-INT",
+   "target": "CAP-06",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PROV",
+   "target": "CAP-07",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PROV",
+   "target": "CAP-07",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-07",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-07",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PCN",
+   "target": "CAP-08",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-08",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-08",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-08",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-09",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-09",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-09",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-09",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-PCN",
+   "target": "CAP-10",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-10",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-10",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-SNP",
+   "target": "CAP-10",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-LA",
+   "target": "CAP-11",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-LA",
+   "target": "CAP-11",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-LA",
+   "target": "CAP-11",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-LA",
+   "target": "CAP-11",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-12",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-12",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-12",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-12",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-13",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-13",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-13",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-13",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-14",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-14",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-14",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-14",
+   "option": "OPT-D"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-15",
+   "option": "OPT-A"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-ICB",
+   "target": "CAP-15",
+   "option": "OPT-B"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-15",
+   "option": "OPT-C"
+  },
+  {
+   "type": "Assignment",
+   "source": "ROL-MNP",
+   "target": "CAP-15",
+   "option": "OPT-D"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<section id="abstract">
+<p>This specification models the emerging neighbourhood health operating model in England and separates what the contracting consultation would change from what it would not. Value streams, capabilities, information concepts, digital services and control requirements are modelled once, as an invariant core. Four contracting and organisational options are modelled as reallocations of that same core between the same roles under different contract instruments.</p>
+<p>The proposals do not define different neighbourhood health businesses. They define alternative contractual and organisational realisations of a largely common business architecture. What varies is the allocation of authority, contract ownership, coordination, resource pooling, platform responsibility, risk and assurance.</p>
+</section>
+<section id="sotd">
+<p>Derived from a policy analysis of the neighbourhood health framework and from the NHS England high level summary of the consultation on proposed Multi-Neighbourhood Provider and Single Neighbourhood Provider contracting models, published 16 July 2026. The consultation is open and the detailed contract terms are subject to further consultation, so this model describes proposals rather than settled arrangements.</p>
+<p>This is an architectural reading, not a policy position. It does not recommend an option. The comparison is qualitative and does not claim that any option will outperform another in a given locality: actual performance will depend on provider maturity, service bundle, local relationships, information infrastructure and the quality of commissioning.</p>
+</section>
+<section id="two-axes"><h2>Two axes, not one choice</h2>
+<p>The consultation is frequently described as offering a choice between two models. It offers two distinct choices on two different axes, and conflating them is the most common error in reading the proposals.</p>
+<table class="simple"><thead><tr><th>Axis</th><th>Question</th><th>Options</th></tr></thead><tbody><tr><td>Neighbourhood organisation</td><td>How are services organised in a single neighbourhood?</td><td>Vary the current PCN DES; commission SNPs directly; or use an MNP model. These cannot be taken forward in parallel, so commissioners and PCNs must choose one</td></tr><tr><td>MNP organisation</td><td>Where an MNP is used, how is it organised?</td><td>Coordination model, in which existing contracts remain in place; or lead provider model, in which existing services are brought together under one contract. Systems may start with the first as a stepping stone to the second</td></tr></tbody></table>
+<p>This model therefore carries four options rather than two, because the third neighbourhood option resolves differently depending on which MNP form is used, and the architectural consequences of the two MNP forms are further apart than the consequences of choosing between an SNP and an MNP at all.</p>
+<p>One further point of clarity from the consultation itself: it does not propose changes to core GP contracts, and it intends little or no substantive difference between a direct SNP Contract and the equivalent mandated subcontract from an MNP, because both would rest on the same Neighbourhood Directions and schedule. The difference between those two is not in the service; it is in who holds the counterparty relationship, and therefore in where accountability, assurance and data concentrate.</p>
+</section>
+<section id="invariant"><h2>The invariant architecture</h2>
+<p>The architectural principle this model is built on: describe what must be done for a defined population irrespective of which legal entity holds a contract, then show who performs, coordinates, funds and assures it under each option. Information definitions, safety requirements and interoperability obligations should remain stable across the options, so that a future change of provider form does not require the business semantics to be redesigned.</p>
+<section id="value-streams"><h3>Value streams</h3>
+<section id="VS-01"><h4><dfn data-dfn-for="value-stream" data-lt="Stay Well|VS-01">Stay Well</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-01</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-10">Community Partnership and Co-production</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a></td></tr></tbody></table>
+<p>Keeping a person well in their own community through prevention, health promotion, community assets, immunisation, screening and the wider determinants that sit largely outside NHS control. This stream is the one most dependent on parties the NHS does not commission, which is why local authority and civil society participation is architecturally load-bearing rather than desirable.</p>
+</section>
+<section id="VS-02"><h4><dfn data-dfn-for="value-stream" data-lt="Identify Emerging Need|VS-02">Identify Emerging Need</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-02</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a></td></tr></tbody></table>
+<p>Finding people whose risk is rising before they present, through segmentation, risk stratification, case finding and professional recognition. This stream is the principal justification for person-level longitudinal linked data and is unachievable without it, so it is the stream most exposed to the maturity of the information layer under any contracting option.</p>
+</section>
+<section id="VS-03"><h4><dfn data-dfn-for="value-stream" data-lt="Access and Navigate Support|VS-03">Access and Navigate Support</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-03</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>Receiving a request for help through any channel, understanding it, prioritising it and routing it to the right professional or service. The stream where continuity is most often won or lost, and where the registered list and the resident population diverge most visibly.</p>
+</section>
+<section id="VS-04"><h4><dfn data-dfn-for="value-stream" data-lt="Coordinate Complex Care|VS-04">Coordinate Complex Care</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-04</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a></td></tr></tbody></table>
+<p>Holding a person with several concurrent needs coherently across professions, organisations and statutory regimes, through the integrated neighbourhood team, a shared plan and a named coordinator. The stream that the contracting options affect most, because it depends on authority over resources the contract holder may not employ.</p>
+</section>
+<section id="VS-05"><h4><dfn data-dfn-for="value-stream" data-lt="Recover and Remain Independent|VS-05">Recover and Remain Independent</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-05</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a></td></tr></tbody></table>
+<p>Intermediate care, rehabilitation, reablement and Home First: restoring function after deterioration or admission and sustaining independence. Depends on joint health and social care capacity that no single contract in any option controls.</p>
+</section>
+<section id="VS-06"><h4><dfn data-dfn-for="value-stream" data-lt="Respond to Urgent Deterioration|VS-06">Respond to Urgent Deterioration</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-06</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-07">Urgent Neighbourhood Response</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a></td></tr></tbody></table>
+<p>Recognising and responding to acute or escalating need through single points of access, urgent community response, hospital at home and specialist advice, with closed-loop handover to ambulance and acute services. The stream with the strongest real-time information requirement and the weakest tolerance for coordination that depends on goodwill.</p>
+</section>
+<section id="VS-07"><h4><dfn data-dfn-for="value-stream" data-lt="Learn and Improve|VS-07">Learn and Improve</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>VS-07</code></td></tr><tr><th scope="row">Realised by</th><td><a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-01">Population Health Management</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a></td></tr></tbody></table>
+<p>Measuring outcomes, comparing them, understanding variation and changing practice. Depends on outcome definitions and attribution rules being stable enough to compare across neighbourhoods, which is a metadata problem before it is an analytics one.</p>
+</section>
+</section>
+<section id="capabilities"><h3>Capabilities</h3>
+<p>These are the allocation areas. Each is required under every option; what changes is which role principally holds it, which is set out for each capability below and consolidated in the allocation matrix.</p>
+<section id="CAP-01"><h4><dfn data-dfn-for="capability" data-lt="Population Health Management|CAP-01">Population Health Management</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-01</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-04">Population</a>, <a href="#INF-05">Cohort</a>, <a href="#INF-06">Need</a>, <a href="#INF-07">Risk Score</a>, <a href="#INF-08">Inequality Measure</a>, <a href="#INF-09">Community Asset</a></td></tr></tbody></table>
+<p>Understanding the needs, risks, assets and inequalities of a defined population; segmentation, risk stratification and case finding. Policy makes this the first of the six foundational components of neighbourhood health, and it requires person-level longitudinal linked datasets spanning general practice, community, mental health, acute, social care and public health. Method and metadata require assurance regardless of who performs the analysis, because a segmentation that is not interpretable locally cannot drive local delivery.</p>
+</section>
+<section id="CAP-02"><h4><dfn data-dfn-for="capability" data-lt="Population Attribution and Footprint Definition|CAP-02">Population Attribution and Footprint Definition</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-02</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-03">Neighbourhood</a>, <a href="#INF-04">Population</a>, <a href="#INF-22">Attribution Rule</a>, <a href="#INF-21">Metadata</a></td></tr></tbody></table>
+<p>Determining which people belong to which neighbourhood, contract, indicator and budget, on what date and from which source. The conceptual keystone of the whole architecture. The registered list anchors general practice and SNP eligibility while health and wellbeing planning is grounded in residents and natural communities, and people routinely cross both. Without versioned attribution rules a population-based contract becomes numerically precise and conceptually ambiguous.</p>
+</section>
+<section id="CAP-03"><h4><dfn data-dfn-for="capability" data-lt="Access, Triage and Navigation|CAP-03">Access, Triage and Navigation</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-03</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-PCN">Primary Care Network</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-01">Person</a>, <a href="#INF-14">Referral</a>, <a href="#INF-15">Encounter</a>, <a href="#INF-16">Service</a></td></tr></tbody></table>
+<p>Providing equitable digital, telephone and face-to-face access, gathering structured information, triaging by risk and complexity, and routing to the right professional or service while supporting continuity. The capability most visible to the public and the one where common platforms offer the clearest scale benefit and the clearest risk of displacing local practice.</p>
+</section>
+<section id="CAP-04"><h4><dfn data-dfn-for="capability" data-lt="Holistic Assessment and Personalised Care Planning|CAP-04">Holistic Assessment and Personalised Care Planning</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-04</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-10">Assessment</a>, <a href="#INF-11">Goal</a>, <a href="#INF-12">Care Plan</a>, <a href="#INF-06">Need</a></td></tr></tbody></table>
+<p>Undertaking assessment across health and social needs, agreeing goals with the person, and producing and revising a care plan that other parties can read and act upon. The plan is a shared object that no single organisation owns, which makes plan versioning and access a first-order architectural requirement rather than a system feature.</p>
+</section>
+<section id="CAP-05"><h4><dfn data-dfn-for="capability" data-lt="Proactive and Anticipatory Care|CAP-05">Proactive and Anticipatory Care</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-05</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-PCN">Primary Care Network</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-05">Cohort</a>, <a href="#INF-07">Risk Score</a>, <a href="#INF-12">Care Plan</a>, <a href="#INF-15">Encounter</a></td></tr></tbody></table>
+<p>Acting on identified risk before deterioration, through structured review, self-management support and preventive intervention for priority cohorts. Depends on both the population health capability upstream and sustained professional relationships downstream, which is why it is difficult to deliver through scale alone.</p>
+</section>
+<section id="CAP-06"><h4><dfn data-dfn-for="capability" data-lt="Multidisciplinary Care Coordination|CAP-06">Multidisciplinary Care Coordination</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-06</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-12">Care Plan</a>, <a href="#INF-13">Task</a>, <a href="#INF-14">Referral</a>, <a href="#INF-02">Household</a></td></tr></tbody></table>
+<p>Convening and sustaining the integrated neighbourhood team for a cohort or an individual: case lists, multidisciplinary decisions, a named coordinator, tasks and follow-up across organisational boundaries. The integrated team is a delivery collaboration rather than a legal entity, so this capability is exercised by people whose employers are not party to the contract that is accountable for it.</p>
+</section>
+<section id="CAP-07"><h4><dfn data-dfn-for="capability" data-lt="Urgent Neighbourhood Response|CAP-07">Urgent Neighbourhood Response</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-07</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-PROV">Other Statutory and Independent Providers</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-PROV">Other Statutory and Independent Providers</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-14">Referral</a>, <a href="#INF-15">Encounter</a>, <a href="#INF-16">Service</a>, <a href="#INF-13">Task</a></td></tr></tbody></table>
+<p>Responding to escalating need through single points of access, urgent community response, hospital at home and virtual wards, with explicit interfaces to NHS 111, ambulance and acute services. Requires real-time capacity visibility and closed-loop handover, and benefits from a scale of operation a single neighbourhood rarely sustains.</p>
+</section>
+<section id="CAP-08"><h4><dfn data-dfn-for="capability" data-lt="Medicines Optimisation|CAP-08">Medicines Optimisation</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-08</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-PCN">Primary Care Network</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-15">Encounter</a>, <a href="#INF-12">Care Plan</a>, <a href="#INF-16">Service</a></td></tr></tbody></table>
+<p>Prescribing, structured medication review, reconciliation across transitions and pharmacy-delivered prevention and minor illness services. Depends on structured medication information and a feedback path to prescribers that crosses provider boundaries.</p>
+</section>
+<section id="CAP-09"><h4><dfn data-dfn-for="capability" data-lt="Specialist and Diagnostic Integration|CAP-09">Specialist and Diagnostic Integration</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-09</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-14">Referral</a>, <a href="#INF-15">Encounter</a>, <a href="#INF-16">Service</a>, <a href="#INF-17">Provider</a></td></tr></tbody></table>
+<p>Bringing outpatient follow-up, diagnostics, advice and guidance and specialist input into neighbourhood settings under shared pathway rules. Requires an acute relationship that neither an SNP nor an MNP holds by contract, so it is achieved through pathway agreement rather than through contractual authority.</p>
+</section>
+<section id="CAP-10"><h4><dfn data-dfn-for="capability" data-lt="Community Partnership and Co-production|CAP-10">Community Partnership and Co-production</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-10</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-PCN">Primary Care Network</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-09">Community Asset</a>, <a href="#INF-03">Neighbourhood</a>, <a href="#INF-02">Household</a></td></tr></tbody></table>
+<p>Building and sustaining relationships with residents, carers, community organisations and civil society, and co-producing priorities and plans. This capability is grounded in proximity and cannot be delivered at a distance, which makes it the clearest test of whether a scale organisation is supporting local ownership or displacing it.</p>
+</section>
+<section id="CAP-11"><h4><dfn data-dfn-for="capability" data-lt="Safeguarding and Statutory Duty Discharge|CAP-11">Safeguarding and Statutory Duty Discharge</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-11</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-LA">Local Authority</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-LA">Local Authority</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-LA">Local Authority</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-LA">Local Authority</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-01">Person</a>, <a href="#INF-02">Household</a>, <a href="#INF-10">Assessment</a></td></tr></tbody></table>
+<p>Meeting safeguarding, mental capacity, children&#x27;s and public health statutory duties across a multi-agency architecture. These duties attach to statutory bodies and are not transferred by a contract, so every option must route around them rather than absorb them.</p>
+</section>
+<section id="CAP-12"><h4><dfn data-dfn-for="capability" data-lt="Outcomes Management and Improvement|CAP-12">Outcomes Management and Improvement</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-12</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-20">Outcome Measure</a>, <a href="#INF-08">Inequality Measure</a>, <a href="#INF-21">Metadata</a>, <a href="#INF-22">Attribution Rule</a></td></tr></tbody></table>
+<p>Defining, measuring, comparing and acting on outcomes for a population. Comparability depends on stable definitions and attribution, so this capability is constrained by the metadata layer irrespective of which organisation performs it.</p>
+</section>
+<section id="CAP-13"><h4><dfn data-dfn-for="capability" data-lt="Contract Management and Incentive Distribution|CAP-13">Contract Management and Incentive Distribution</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-13</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-18">Contract</a>, <a href="#INF-19">Budget and Resource Allocation</a>, <a href="#INF-17">Provider</a>, <a href="#INF-16">Service</a></td></tr></tbody></table>
+<p>Holding, varying, monitoring and settling contracts and subcontracts, and calculating and distributing incentive payments among providers. The capability whose location differs most sharply between the options, and the one where transparency of calculation, attribution and dispute resolution determines whether providers accept the arrangement.</p>
+</section>
+<section id="CAP-14"><h4><dfn data-dfn-for="capability" data-lt="Provider Resilience and Fill-In Delivery|CAP-14">Provider Resilience and Fill-In Delivery</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-14</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-17">Provider</a>, <a href="#INF-18">Contract</a>, <a href="#INF-16">Service</a></td></tr></tbody></table>
+<p>Sustaining delivery when a practice withdraws, a provider fails or key individuals are lost, including stepping in to deliver directly. The trigger, scope, duration and funding for intervention must be predefined, or the capability exists on paper and is improvised in practice.</p>
+</section>
+<section id="CAP-15"><h4><dfn data-dfn-for="capability" data-lt="Shared Digital and Data Services|CAP-15">Shared Digital and Data Services</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CAP-15</code></td></tr><tr><th scope="row">Held under OPT-A</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-B</th><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">Held under OPT-C</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Held under OPT-D</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr><tr><th scope="row">Information responsibility</th><td><a href="#INF-21">Metadata</a>, <a href="#INF-22">Attribution Rule</a>, <a href="#INF-01">Person</a>, <a href="#INF-20">Outcome Measure</a></td></tr></tbody></table>
+<p>Providing the shared record retrieval, structured messaging, directory and routing, shared workflow, analytics, identity and access management, terminology and metadata services on which every other capability depends. The architecture should avoid locking this layer to any one provider contract, because a change of provider form would then require the information layer to be rebuilt.</p>
+</section>
+</section>
+<section id="concepts"><h3>Information concepts</h3>
+<section id="INF-01"><h4><dfn data-dfn-for="information-concept" data-lt="Person|INF-01">Person</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-01</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>The individual receiving or eligible for care, identified consistently across health, social care and wider services. Identity is the precondition for every other concept here, and the parties that must agree about it are not under common control.</p>
+</section>
+<section id="INF-02"><h4><dfn data-dfn-for="information-concept" data-lt="Household|INF-02">Household</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-02</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-10">Community Partnership and Co-production</a>, <a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a></td></tr></tbody></table>
+<p>The people a person lives with and depends on. Significant for prevention, safeguarding and social care, and largely unrepresented in NHS systems, so it is reconstructed by professionals when it matters.</p>
+</section>
+<section id="INF-03"><h4><dfn data-dfn-for="information-concept" data-lt="Neighbourhood|INF-03">Neighbourhood</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-03</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>A defined footprint agreed by the health and wellbeing board, normally around 50,000 people. A planning and contracting construct rather than an administrative boundary, and it must be versioned because it will change.</p>
+</section>
+<section id="INF-04"><h4><dfn data-dfn-for="information-concept" data-lt="Population|INF-04">Population</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-04</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a></td></tr></tbody></table>
+<p>The set of people for whom a party is responsible, defined either by registered list or by residence. The two definitions do not coincide and both are in use, which is the origin of most attribution ambiguity in the model.</p>
+</section>
+<section id="INF-05"><h4><dfn data-dfn-for="information-concept" data-lt="Cohort|INF-05">Cohort</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-05</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a></td></tr></tbody></table>
+<p>A group defined by shared need, risk or condition for whom a specific offer is designed. Cohort definitions vary locally by design, which is a strength for relevance and a problem for comparison.</p>
+</section>
+<section id="INF-06"><h4><dfn data-dfn-for="information-concept" data-lt="Need|INF-06">Need</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-06</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a></td></tr></tbody></table>
+<p>An assessed requirement for support, spanning clinical, functional, social and environmental dimensions. Expressed in different vocabularies by each participating profession and statutory regime.</p>
+</section>
+<section id="INF-07"><h4><dfn data-dfn-for="information-concept" data-lt="Risk Score|INF-07">Risk Score</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-07</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a></td></tr></tbody></table>
+<p>A calculated estimate of the likelihood of deterioration or of an adverse event. Its method and its metadata require assurance, because a score that cannot be interpreted locally will not be acted upon locally.</p>
+</section>
+<section id="INF-08"><h4><dfn data-dfn-for="information-concept" data-lt="Inequality Measure|INF-08">Inequality Measure</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-08</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-12">Outcomes Management and Improvement</a></td></tr></tbody></table>
+<p>A measure of differential access, experience or outcome between groups within the population. The measure against which the model&#x27;s principal policy purpose is judged.</p>
+</section>
+<section id="INF-09"><h4><dfn data-dfn-for="information-concept" data-lt="Community Asset|INF-09">Community Asset</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-09</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>A non-service resource in the community that supports wellbeing. Held by local authorities and civil society, rarely in NHS systems, and central to the Stay Well value stream.</p>
+</section>
+<section id="INF-10"><h4><dfn data-dfn-for="information-concept" data-lt="Assessment|INF-10">Assessment</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-10</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a></td></tr></tbody></table>
+<p>A recorded professional judgement of a person&#x27;s needs, risks and circumstances. Performed by several professions under different statutory regimes, and repeated rather than retrieved where information does not cross boundaries.</p>
+</section>
+<section id="INF-11"><h4><dfn data-dfn-for="information-concept" data-lt="Goal|INF-11">Goal</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-11</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a></td></tr></tbody></table>
+<p>What the person and the team intend the care to achieve, expressed in the person&#x27;s terms. The anchor of personalised care and the concept most often absent from structured records.</p>
+</section>
+<section id="INF-12"><h4><dfn data-dfn-for="information-concept" data-lt="Care Plan|INF-12">Care Plan</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-12</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-08">Medicines Optimisation</a></td></tr></tbody></table>
+<p>The agreed course of care, held as a shared object across contributing organisations. Plan versioning, authorship and access are explicit control requirements: without them the plan fragments into several local documents that do not reference each other.</p>
+</section>
+<section id="INF-13"><h4><dfn data-dfn-for="information-concept" data-lt="Task|INF-13">Task</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-13</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a></td></tr></tbody></table>
+<p>A discrete unit of work assigned to a person or team, with an owner and a completion state. The mechanism by which multidisciplinary coordination becomes accountable rather than conversational.</p>
+</section>
+<section id="INF-14"><h4><dfn data-dfn-for="information-concept" data-lt="Referral|INF-14">Referral</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-14</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a></td></tr></tbody></table>
+<p>A request to transfer or share care. Referral closure is an explicit control requirement here, which is a direct response to the open-loop problem that characterises current arrangements.</p>
+</section>
+<section id="INF-15"><h4><dfn data-dfn-for="information-concept" data-lt="Encounter|INF-15">Encounter</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-15</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a></td></tr></tbody></table>
+<p>A contact between a person and a service, wherever it occurs. The unit at which activity, cost and much clinical content attach.</p>
+</section>
+<section id="INF-16"><h4><dfn data-dfn-for="information-concept" data-lt="Service|INF-16">Service</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-16</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a></td></tr></tbody></table>
+<p>A defined offer available to a population, with a specification, a scope and a provider. The unit at which contracts and subcontracts bite.</p>
+</section>
+<section id="INF-17"><h4><dfn data-dfn-for="information-concept" data-lt="Provider|INF-17">Provider</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-17</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-09">Specialist and Diagnostic Integration</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a></td></tr></tbody></table>
+<p>An organisation delivering services, whether NHS, local authority, independent, community pharmacy or civil society. Providers persist as actors under every option; only their contractual relationships change.</p>
+</section>
+<section id="INF-18"><h4><dfn data-dfn-for="information-concept" data-lt="Contract|INF-18">Contract</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-18</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-13">Contract Management and Incentive Distribution</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a></td></tr></tbody></table>
+<p>The legal instrument allocating scope, funding, outcomes and accountability. The concept that differs between options, and the only layer that the consultation actually proposes to change.</p>
+</section>
+<section id="INF-19"><h4><dfn data-dfn-for="information-concept" data-lt="Budget and Resource Allocation|INF-19">Budget and Resource Allocation</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-19</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-13">Contract Management and Incentive Distribution</a></td></tr></tbody></table>
+<p>The financial envelope attached to a population, service or contract, and the rules by which it is distributed. Whether resources move with accountability is the sharpest practical difference between the MNP options.</p>
+</section>
+<section id="INF-20"><h4><dfn data-dfn-for="information-concept" data-lt="Outcome Measure|INF-20">Outcome Measure</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-20</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>A defined measure of the result of care for a person or population, with a specification of numerator, denominator, attribution and timing. Comparability across neighbourhoods depends entirely on this specification being stable.</p>
+</section>
+<section id="INF-21"><h4><dfn data-dfn-for="information-concept" data-lt="Metadata|INF-21">Metadata</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-21</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>The definitions, provenance, lineage, versioning and permitted use that accompany every concept above. The layer that must remain stable across a change of provider form, because if it does not, changing contract type requires the business semantics to be redesigned.</p>
+</section>
+<section id="INF-22"><h4><dfn data-dfn-for="information-concept" data-lt="Attribution Rule|INF-22">Attribution Rule</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>INF-22</code></td></tr><tr><th scope="row">Capabilities responsible</th><td><a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>The versioned statement of which population is included in a given service, contract, indicator or budget, on what date, from which source, and how exceptions are handled. Named separately from metadata because it is the specific artefact whose absence makes population-based contracting ambiguous.</p>
+</section>
+</section>
+<section id="digital"><h3>Digital services</h3>
+<p>Invariant as services. Which organisation provides them is one of the sharpest differences between the options, and the architecture should avoid locking this layer to any single provider contract.</p>
+<section id="SVC-01"><h4><dfn data-dfn-for="digital-service" data-lt="Shared Record Retrieval|SVC-01">Shared Record Retrieval</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-01</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a></td></tr></tbody></table>
+<p>Retrieval of information held in other organisations&#x27; systems at the point of care. The precondition for assessment and coordination without re-elicitation.</p>
+</section>
+<section id="SVC-02"><h4><dfn data-dfn-for="digital-service" data-lt="Structured Messaging|SVC-02">Structured Messaging</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-02</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a>, <a href="#CAP-08">Medicines Optimisation</a></td></tr></tbody></table>
+<p>Movement of structured clinical and administrative information between systems, including referral and result flows requiring closure.</p>
+</section>
+<section id="SVC-03"><h4><dfn data-dfn-for="digital-service" data-lt="Directory and Routing|SVC-03">Directory and Routing</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-03</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a></td></tr></tbody></table>
+<p>Authoritative service, provider and professional directories, and the routing rules that turn a triage decision into a destination.</p>
+</section>
+<section id="SVC-04"><h4><dfn data-dfn-for="digital-service" data-lt="Shared Workflow and Task Management|SVC-04">Shared Workflow and Task Management</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-04</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a></td></tr></tbody></table>
+<p>Case lists, tasks, ownership and completion state visible across organisational boundaries. The service that makes the integrated team accountable rather than merely convened.</p>
+</section>
+<section id="SVC-05"><h4><dfn data-dfn-for="digital-service" data-lt="Population Analytics and Segmentation|SVC-05">Population Analytics and Segmentation</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-05</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-12">Outcomes Management and Improvement</a></td></tr></tbody></table>
+<p>Linked longitudinal analysis, segmentation, risk stratification and case finding, with methods and metadata open to local interpretation.</p>
+</section>
+<section id="SVC-06"><h4><dfn data-dfn-for="digital-service" data-lt="Citizen Access|SVC-06">Citizen Access</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-06</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>Access for people and carers to their record, plan, appointments and services, including through the NHS App.</p>
+</section>
+<section id="SVC-07"><h4><dfn data-dfn-for="digital-service" data-lt="Identity and Access Management|SVC-07">Identity and Access Management</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-07</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>Authentication, authorisation and legitimate relationship control across organisations. The service on which lawful cross-boundary access depends, and the one most affected by concentrating or distributing contract holding.</p>
+</section>
+<section id="SVC-08"><h4><dfn data-dfn-for="digital-service" data-lt="Terminology and Metadata Services|SVC-08">Terminology and Metadata Services</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>SVC-08</code></td></tr><tr><th scope="row">Serves</th><td><a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>Code systems, value sets, outcome definitions, attribution rules and their versions. The layer that must be governed above the level of any single provider contract.</p>
+</section>
+</section>
+<section id="controls"><h3>Control requirements</h3>
+<section id="REQ-01"><h4><dfn data-dfn-for="control-requirement" data-lt="Consistent Identity|REQ-01">Consistent Identity</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-01</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#INF-01">Person</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a></td></tr></tbody></table>
+<p>The same person must be identifiable across general practice, community, mental health, acute, social care and public health information.</p>
+</section>
+<section id="REQ-02"><h4><dfn data-dfn-for="control-requirement" data-lt="Lawful Access|REQ-02">Lawful Access</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-02</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#SVC-07">Identity and Access Management</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a></td></tr></tbody></table>
+<p>Access across organisational boundaries must have a lawful basis, and that basis must be operable at the point of access rather than asserted in an agreement nobody can enforce.</p>
+</section>
+<section id="REQ-03"><h4><dfn data-dfn-for="control-requirement" data-lt="Clinical Safety|REQ-03">Clinical Safety</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-03</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a></td></tr></tbody></table>
+<p>Clinical risk management must cover cross-organisational workflow, not only individual systems, because the hazards of this model arise between organisations.</p>
+</section>
+<section id="REQ-04"><h4><dfn data-dfn-for="control-requirement" data-lt="Referral Closure|REQ-04">Referral Closure</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-04</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#INF-14">Referral</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a></td></tr></tbody></table>
+<p>Every referral must have a determinable state, and an unclosed loop must be detectable by someone accountable for closing it.</p>
+</section>
+<section id="REQ-05"><h4><dfn data-dfn-for="control-requirement" data-lt="Plan Versioning|REQ-05">Plan Versioning</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-05</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#INF-12">Care Plan</a>, <a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a></td></tr></tbody></table>
+<p>The care plan must carry version, authorship and currency so that parties reading it know whether they are acting on the agreed position.</p>
+</section>
+<section id="REQ-06"><h4><dfn data-dfn-for="control-requirement" data-lt="Provenance and Lineage|REQ-06">Provenance and Lineage</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-06</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#INF-21">Metadata</a>, <a href="#CAP-12">Outcomes Management and Improvement</a></td></tr></tbody></table>
+<p>Every fact and every derived measure must carry its source and transformation history, or cross-organisational analysis cannot be relied upon.</p>
+</section>
+<section id="REQ-07"><h4><dfn data-dfn-for="control-requirement" data-lt="Outcome Definition Stability|REQ-07">Outcome Definition Stability</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-07</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#INF-20">Outcome Measure</a>, <a href="#CAP-12">Outcomes Management and Improvement</a></td></tr></tbody></table>
+<p>Outcome measures must be specified sufficiently that they remain comparable across neighbourhoods and across a change of provider form.</p>
+</section>
+<section id="REQ-08"><h4><dfn data-dfn-for="control-requirement" data-lt="Audit|REQ-08">Audit</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-08</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#SVC-07">Identity and Access Management</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a></td></tr></tbody></table>
+<p>Access and action must be auditable across organisations, not only within each one.</p>
+</section>
+<section id="REQ-09"><h4><dfn data-dfn-for="control-requirement" data-lt="Incident Management|REQ-09">Incident Management</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-09</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#CAP-06">Multidisciplinary Care Coordination</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a></td></tr></tbody></table>
+<p>Incidents arising in cross-organisational workflow must have a route to a party able to act, which is not automatic where accountability and employment differ.</p>
+</section>
+<section id="REQ-10"><h4><dfn data-dfn-for="control-requirement" data-lt="Business Continuity|REQ-10">Business Continuity</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-10</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#CAP-14">Provider Resilience and Fill-In Delivery</a>, <a href="#SVC-08">Terminology and Metadata Services</a></td></tr></tbody></table>
+<p>Delivery must survive the failure or withdrawal of a participant, which is a live risk at neighbourhood scale.</p>
+</section>
+<section id="REQ-11"><h4><dfn data-dfn-for="control-requirement" data-lt="Supplier Assurance|REQ-11">Supplier Assurance</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>REQ-11</code></td></tr><tr><th scope="row">Constrains</th><td><a href="#CAP-15">Shared Digital and Data Services</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a></td></tr></tbody></table>
+<p>Shared platforms and analytics supplied under any contract must be assurable by the commissioner independently of the provider that operates them.</p>
+</section>
+</section>
+</section>
+<section id="topology"><h2>Organisation and contract topology</h2>
+<p>These roles exist under every option and should not be collapsed into one another. An MNP and an SNP are provider roles held by legal entities. An integrated neighbourhood team is an operational collaboration rather than a legal entity or contract holder, which is why it appears in every option and is contained by none of them.</p>
+<section id="roles"><h3>Roles</h3>
+<section id="ROL-ICB"><h4><dfn data-dfn-for="role" data-lt="Integrated Care Board|ROL-ICB">Integrated Care Board</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-ICB</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-02">Population Attribution and Footprint Definition</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a>, <a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>Strategic commissioner and NHS contract authority. Defines population, service scope, procurement route, outcomes, funding and assurance, and remains accountable for commissioned NHS services under every option. The ICB&#x27;s accountability does not diminish when an MNP takes a lead-provider contract; its assurance task changes shape and becomes dependent on the MNP&#x27;s own assurance system.</p>
+</section>
+<section id="ROL-HWB"><h4><dfn data-dfn-for="role" data-lt="Health and Wellbeing Board|ROL-HWB">Health and Wellbeing Board</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-HWB</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td>None</td></tr></tbody></table>
+<p>Place-level collective leadership with local government. Agrees neighbourhood footprints, joint priorities and the local neighbourhood health plan. Provides the democratic legitimacy that no provider contract confers, and is unaffected by the choice between contracting options.</p>
+</section>
+<section id="ROL-MNP"><h4><dfn data-dfn-for="role" data-lt="Multi-Neighbourhood Provider|ROL-MNP">Multi-Neighbourhood Provider</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-MNP</code></td></tr><tr><th scope="row">Modelled as</th><td>Business role</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-01">Population Health Management</a>, <a href="#CAP-07">Urgent Neighbourhood Response</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-09">Specialist and Diagnostic Integration</a>, <a href="#CAP-12">Outcomes Management and Improvement</a>, <a href="#CAP-13">Contract Management and Incentive Distribution</a>, <a href="#CAP-14">Provider Resilience and Fill-In Delivery</a>, <a href="#CAP-15">Shared Digital and Data Services</a></td></tr></tbody></table>
+<p>A provider role held by one legal entity across several neighbourhoods, typically around 250,000 people or more, possibly acting for a consortium. Plans and organises services including both primary medical and non-primary care elements, manages incentive distribution, supports consistency, and provides some services directly. Whether it coordinates or leads is the substance of the MNP option choice.</p>
+</section>
+<section id="ROL-SNP"><h4><dfn data-dfn-for="role" data-lt="Single Neighbourhood Provider|ROL-SNP">Single Neighbourhood Provider</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-SNP</code></td></tr><tr><th scope="row">Modelled as</th><td>Business role</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>A provider role held by a legal entity for one neighbourhood, expected to have access to the registered patient list. Delivers enhanced primary medical neighbourhood services, leads the health services within the neighbourhood team, and subcontracts to practices and other local providers. May be commissioned directly by the ICB or held under a mandated subcontract from an MNP; the consultation intends little substantive difference between the two.</p>
+</section>
+<section id="ROL-INT"><h4><dfn data-dfn-for="role" data-lt="Integrated Neighbourhood Team|ROL-INT">Integrated Neighbourhood Team</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-INT</code></td></tr><tr><th scope="row">Modelled as</th><td>Business role</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a>, <a href="#CAP-06">Multidisciplinary Care Coordination</a></td></tr></tbody></table>
+<p>An operational collaboration rather than a legal entity or contract holder. Performs cohort-specific assessment, planning, coordination and delivery across organisational boundaries, drawing staff from general practice, community services, trusts, local government, wider services and civil society. It is the point at which the model actually integrates, and it is the element that no contract fully contains.</p>
+</section>
+<section id="ROL-GP"><h4><dfn data-dfn-for="role" data-lt="Core GP Contractor|ROL-GP">Core GP Contractor</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-GP</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td>None</td></tr></tbody></table>
+<p>Independent primary medical provider continuing under GMS, PMS or APMS. The consultation explicitly does not propose changes to core GP contracts or to the services commissioned through them. Practices may participate in PCN, SNP and integrated team arrangements, and may opt into or out of elements.</p>
+</section>
+<section id="ROL-PCN"><h4><dfn data-dfn-for="role" data-lt="Primary Care Network|ROL-PCN">Primary Care Network</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-PCN</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-03">Access, Triage and Navigation</a>, <a href="#CAP-05">Proactive and Anticipatory Care</a>, <a href="#CAP-08">Medicines Optimisation</a>, <a href="#CAP-10">Community Partnership and Co-production</a></td></tr></tbody></table>
+<p>The existing network arrangement under the Network Contract Directed Enhanced Service. Retaining or varying the PCN DES is itself one of the options, and PCNs may also be the practical foundation from which an SNP evolves.</p>
+</section>
+<section id="ROL-LA"><h4><dfn data-dfn-for="role" data-lt="Local Authority|ROL-LA">Local Authority</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-LA</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a></td></tr></tbody></table>
+<p>Statutory commissioner and provider retaining accountability for adult and children&#x27;s social care, public health and other functions. Services may be brought into the neighbourhood architecture by agreement without transferring the underlying statutory accountability, so the local authority is a partner in every option and a subordinate in none.</p>
+</section>
+<section id="ROL-PROV"><h4><dfn data-dfn-for="role" data-lt="Other Statutory and Independent Providers|ROL-PROV">Other Statutory and Independent Providers</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-PROV</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td><a href="#CAP-07">Urgent Neighbourhood Response</a></td></tr></tbody></table>
+<p>Trusts, community providers, pharmacies, and civil society and voluntary organisations contributing staff, pathways, estate, information and services under existing contracts, new subcontracts or partnership agreements. Their proportionate route to participation is a stated design concern, particularly where an option concentrates contracting.</p>
+</section>
+<section id="ROL-IHO"><h4><dfn data-dfn-for="role" data-lt="Integrated Health Organisation|ROL-IHO">Integrated Health Organisation</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>ROL-IHO</code></td></tr><tr><th scope="row">Modelled as</th><td>Business actor</td></tr><tr><th scope="row">Holds capabilities under at least one option</th><td>None</td></tr></tbody></table>
+<p>Optional contract holder taking responsibility for resource allocation and service planning for a defined geography. Where established, an IHO would likely contract for neighbourhood health services through MNP and SNP arrangements rather than replacing them. Not required for neighbourhood health.</p>
+</section>
+</section>
+<section id="contracts"><h3>Contract instruments</h3>
+<section id="CON-GMS"><h4><dfn data-dfn-for="contract" data-lt="Core GP Contract (GMS, PMS, APMS)|CON-GMS">Core GP Contract (GMS, PMS, APMS)</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-GMS</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-GP">Core GP Contractor</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-A">Neighbourhood Option 1: Vary the current PCN DES</a>, <a href="#OPT-B">Neighbourhood Option 2: Commission SNPs directly</a>, <a href="#OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</a>, <a href="#OPT-D">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</a></td></tr></tbody></table>
+<p>Unchanged by the consultation, which explicitly does not propose changes to core GP contracts or to the services commissioned through them. Present in every option, which is why the core primary medical record and registered list remain the operational anchor whatever else is decided.</p>
+</section>
+<section id="CON-DES"><h4><dfn data-dfn-for="contract" data-lt="Network Contract Directed Enhanced Service (PCN DES)|CON-DES">Network Contract Directed Enhanced Service (PCN DES)</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-DES</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-PCN">Primary Care Network</a>, <a href="#ROL-GP">Core GP Contractor</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-A">Neighbourhood Option 1: Vary the current PCN DES</a></td></tr></tbody></table>
+<p>The existing nationally defined network arrangement. Retaining it, with the possibility of ICB-added local services and funding subject to national agreement, is the first neighbourhood organisation option.</p>
+</section>
+<section id="CON-SNP"><h4><dfn data-dfn-for="contract" data-lt="SNP Contract (direct)|CON-SNP">SNP Contract (direct)</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-SNP</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-SNP">Single Neighbourhood Provider</a>, <a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-B">Neighbourhood Option 2: Commission SNPs directly</a></td></tr></tbody></table>
+<p>A contract between the ICB and a single neighbourhood provider for enhanced primary medical neighbourhood services, with local determination of services and funding and a maintained minimum investment equivalent to the existing PCN DES. Intended as an evolution of the PCN DES rather than a replacement of core primary medical services.</p>
+</section>
+<section id="CON-MNP"><h4><dfn data-dfn-for="contract" data-lt="MNP Contract|CON-MNP">MNP Contract</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-MNP</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a>, <a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</a>, <a href="#OPT-D">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</a></td></tr></tbody></table>
+<p>A contract between the ICB and a multi-neighbourhood provider covering several neighbourhoods. Its scope differs fundamentally between the two MNP options: under coordination it is a coordination and limited direct-service contract; under lead provider it is a consolidated population-based contract carrying outcome accountability for the whole footprint.</p>
+</section>
+<section id="CON-SUB"><h4><dfn data-dfn-for="contract" data-lt="Mandated SNP Subcontract from MNP|CON-SUB">Mandated SNP Subcontract from MNP</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-SUB</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a>, <a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</a>, <a href="#OPT-D">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</a></td></tr></tbody></table>
+<p>A subcontract that the ICB stipulates the MNP must enter into with named SNPs. The consultation intends little or no substantive difference between this and a direct SNP Contract, because both would rest on the same Neighbourhood Directions and schedule. The difference is not in the service; it is in who holds the counterparty relationship.</p>
+</section>
+<section id="CON-EXIST"><h4><dfn data-dfn-for="contract" data-lt="Existing Community, Acute and Wider NHS Contracts|CON-EXIST">Existing Community, Acute and Wider NHS Contracts</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-EXIST</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-PROV">Other Statutory and Independent Providers</a>, <a href="#ROL-ICB">Integrated Care Board</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-A">Neighbourhood Option 1: Vary the current PCN DES</a>, <a href="#OPT-B">Neighbourhood Option 2: Commission SNPs directly</a>, <a href="#OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</a></td></tr></tbody></table>
+<p>The contracts under which community services, trusts, pharmacies and others already operate. Whether these remain with the ICB or are consolidated into a lead-provider contract is the defining structural difference between the two MNP options.</p>
+</section>
+<section id="CON-LA"><h4><dfn data-dfn-for="contract" data-lt="Local Authority Commissioned Services and Agreements|CON-LA">Local Authority Commissioned Services and Agreements</dfn></h4>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>CON-LA</code></td></tr><tr><th scope="row">Binds</th><td><a href="#ROL-LA">Local Authority</a></td></tr><tr><th scope="row">In play under</th><td><a href="#OPT-A">Neighbourhood Option 1: Vary the current PCN DES</a>, <a href="#OPT-B">Neighbourhood Option 2: Commission SNPs directly</a>, <a href="#OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</a>, <a href="#OPT-D">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</a></td></tr></tbody></table>
+<p>Local authority contracts and the agreements by which some of those services may, by agreement, come within an MNP or SNP contract. The statutory accountability behind them does not transfer with the delivery responsibility.</p>
+</section>
+</section>
+</section>
+<section id="options"><h2>The contracting options</h2>
+<section id="OPT-A"><h3><dfn data-dfn-for="option" data-lt="Neighbourhood Option 1: Vary the current PCN DES|OPT-A">Neighbourhood Option 1: Vary the current PCN DES</dfn></h3>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>OPT-A</code></td></tr><tr><th scope="row">Consultation axis</th><td>Axis 1: neighbourhood organisation</td></tr><tr><th scope="row">Contracts in play</th><td><a href="#CON-GMS">Core GP Contract (GMS, PMS, APMS)</a>, <a href="#CON-DES">Network Contract Directed Enhanced Service (PCN DES)</a>, <a href="#CON-EXIST">Existing Community, Acute and Wider NHS Contracts</a>, <a href="#CON-LA">Local Authority Commissioned Services and Agreements</a></td></tr><tr><th scope="row">Contract position</th><td>ICB holds all existing contracts; PCN DES continues with locally added services by national agreement</td></tr><tr><th scope="row">Control of resources</th><td>Unchanged; resources sit with existing contract holders</td></tr><tr><th scope="row">Locus of accountability for outcomes</th><td>ICB, with no single provider accountable for the neighbourhood population</td></tr><tr><th scope="row">Where local clinical leadership sits</th><td>PCN clinical director and constituent practices</td></tr><tr><th scope="row">Scale capabilities: analytics, 24/7 cover, specialist pools</th><td>Dependent on ICB or existing at-scale providers; no neighbourhood route</td></tr><tr><th scope="row">Provider resilience and fill-in</th><td>ICB intervention only, typically reactive</td></tr><tr><th scope="row">Information and platform responsibility</th><td>Distributed across existing providers and ICB platforms</td></tr><tr><th scope="row">Assurance implication for the ICB</th><td>Direct assurance of each provider; familiar and fragmented</td></tr><tr><th scope="row">Concentration and market risk</th><td>None introduced</td></tr><tr><th scope="row">Principal architectural weakness</th><td>Cross-organisational capabilities have no contractual home</td></tr><tr><th scope="row">Transition position</th><td>Status quo; can precede any of the others</td></tr></tbody></table>
+<p>Retain the nationally defined PCN DES entitlements and requirements, allowing ICBs to add local services and funding with national agreement. The least disruptive route and the only one requiring no new contract form. Architecturally it leaves the existing allocation of authority untouched: the ICB holds the contracts, the PCN convenes, and integration continues to depend on relationships rather than on instruments. Its limitation is that the cross-organisational capabilities the model requires, notably coordination of complex care and provider resilience, have no contractual home, so they are exercised by influence or not at all.</p>
+</section>
+<section id="OPT-B"><h3><dfn data-dfn-for="option" data-lt="Neighbourhood Option 2: Commission SNPs directly|OPT-B">Neighbourhood Option 2: Commission SNPs directly</dfn></h3>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>OPT-B</code></td></tr><tr><th scope="row">Consultation axis</th><td>Axis 1: neighbourhood organisation</td></tr><tr><th scope="row">Contracts in play</th><td><a href="#CON-GMS">Core GP Contract (GMS, PMS, APMS)</a>, <a href="#CON-SNP">SNP Contract (direct)</a>, <a href="#CON-EXIST">Existing Community, Acute and Wider NHS Contracts</a>, <a href="#CON-LA">Local Authority Commissioned Services and Agreements</a></td></tr><tr><th scope="row">Contract position</th><td>ICB holds a direct SNP Contract alongside existing community and acute contracts</td></tr><tr><th scope="row">Control of resources</th><td>SNP controls the resources within its own contract only</td></tr><tr><th scope="row">Locus of accountability for outcomes</th><td>SNP for its neighbourhood; ICB for everything beyond it</td></tr><tr><th scope="row">Where local clinical leadership sits</th><td>SNP, closest to the registered population</td></tr><tr><th scope="row">Scale capabilities: analytics, 24/7 cover, specialist pools</th><td>Weakest; individual SNPs rarely sustain these at neighbourhood scale</td></tr><tr><th scope="row">Provider resilience and fill-in</th><td>ICB must provide the support and fill-in mechanism; the SNP cannot self-insure</td></tr><tr><th scope="row">Information and platform responsibility</th><td>SNP depends on cross-provider information it does not control; fragmentation risk is high</td></tr><tr><th scope="row">Assurance implication for the ICB</th><td>Direct assurance of the SNP plus all other providers separately</td></tr><tr><th scope="row">Concentration and market risk</th><td>Low; risk is fragmentation rather than concentration</td></tr><tr><th scope="row">Principal architectural weakness</th><td>Accountability without authority over other participants&#x27; resources</td></tr><tr><th scope="row">Transition position</th><td>Can stand alone or later sit beneath an MNP as a mandated subcontract</td></tr></tbody></table>
+<p>The ICB contracts directly with a single neighbourhood provider, determining local services and funding and maintaining a minimum investment equivalent to the existing PCN DES. The SNP may subcontract to other organisations. This places contractual accountability closest to the registered population and to local clinical leadership. The structural risk is asymmetry between accountability and authority: the SNP may be answerable for outcomes that depend on staff, systems and services owned by other participants in the integrated team, and on analytics and contracting capability it may not possess at neighbourhood scale.</p>
+</section>
+<section id="OPT-C"><h3><dfn data-dfn-for="option" data-lt="Neighbourhood Option 3 with MNP Option 1: MNP coordination model|OPT-C">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</dfn></h3>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>OPT-C</code></td></tr><tr><th scope="row">Consultation axis</th><td>Axis 1 and Axis 2</td></tr><tr><th scope="row">Contracts in play</th><td><a href="#CON-GMS">Core GP Contract (GMS, PMS, APMS)</a>, <a href="#CON-MNP">MNP Contract</a>, <a href="#CON-SUB">Mandated SNP Subcontract from MNP</a>, <a href="#CON-EXIST">Existing Community, Acute and Wider NHS Contracts</a>, <a href="#CON-LA">Local Authority Commissioned Services and Agreements</a></td></tr><tr><th scope="row">Contract position</th><td>ICB continues to hold most underlying service contracts; MNP holds a coordination and limited direct-service contract</td></tr><tr><th scope="row">Control of resources</th><td>Resources remain with existing providers; the MNP influences rather than directs</td></tr><tr><th scope="row">Locus of accountability for outcomes</th><td>Ambiguous by construction: MNP accountable for coordination, providers accountable for delivery</td></tr><tr><th scope="row">Where local clinical leadership sits</th><td>SNP and practices; MNP supports and should not displace</td></tr><tr><th scope="row">Scale capabilities: analytics, 24/7 cover, specialist pools</th><td>MNP provides as a shared service while resources remain elsewhere</td></tr><tr><th scope="row">Provider resilience and fill-in</th><td>MNP fills selected gaps where commissioned; trigger and funding must be predefined</td></tr><tr><th scope="row">Information and platform responsibility</th><td>MNP may operate shared services without holding the underlying contracts</td></tr><tr><th scope="row">Assurance implication for the ICB</th><td>Must assure underlying providers and the MNP, and distinguish failure of coordination from failure of delivery</td></tr><tr><th scope="row">Concentration and market risk</th><td>Moderate; coordination authority concentrates without resources</td></tr><tr><th scope="row">Principal architectural weakness</th><td>Separation of coordination accountability from control of resources</td></tr><tr><th scope="row">Transition position</th><td>Explicitly anticipated as a stepping stone to the lead provider model</td></tr></tbody></table>
+<p>The ICB contracts with an MNP and stipulates the SNPs the MNP must subcontract with. Existing provider contracts and their embedded resources remain with the ICB and current providers. The MNP coordinates delivery, manages agreed incentives, supports consistency and fills selected gaps. This is the least disruptive way to introduce scale, and it creates a deliberate separation between coordination accountability and control of the underlying resources. The characteristic failure is that the MNP is held responsible for outcomes while lacking direct authority over the operational resources that produce them, and the ICB must assure both the underlying providers and the MNP while distinguishing failure of coordination from failure of delivery.</p>
+</section>
+<section id="OPT-D"><h3><dfn data-dfn-for="option" data-lt="Neighbourhood Option 3 with MNP Option 2: MNP lead provider model|OPT-D">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</dfn></h3>
+<table class="def"><tbody><tr><th scope="row">Identifier</th><td><code>OPT-D</code></td></tr><tr><th scope="row">Consultation axis</th><td>Axis 1 and Axis 2</td></tr><tr><th scope="row">Contracts in play</th><td><a href="#CON-GMS">Core GP Contract (GMS, PMS, APMS)</a>, <a href="#CON-MNP">MNP Contract</a>, <a href="#CON-SUB">Mandated SNP Subcontract from MNP</a>, <a href="#CON-LA">Local Authority Commissioned Services and Agreements</a></td></tr><tr><th scope="row">Contract position</th><td>Services and funding progressively consolidate into a single population-based MNP Contract</td></tr><tr><th scope="row">Control of resources</th><td>MNP controls through direct delivery, subcontracting, budget allocation, incentives and provider management</td></tr><tr><th scope="row">Locus of accountability for outcomes</th><td>MNP for the whole multi-neighbourhood footprint</td></tr><tr><th scope="row">Where local clinical leadership sits</th><td>SNP under subcontract; the risk of displacement by the lead provider is highest here</td></tr><tr><th scope="row">Scale capabilities: analytics, 24/7 cover, specialist pools</th><td>Strongest; the principal architectural argument for this option</td></tr><tr><th scope="row">Provider resilience and fill-in</th><td>MNP is expected to deliver directly where an SNP declines or is unable</td></tr><tr><th scope="row">Information and platform responsibility</th><td>MNP requires detailed person, activity, cost, workforce, quality and outcome data across all subcontractors, with strong lineage and access control</td></tr><tr><th scope="row">Assurance implication for the ICB</th><td>Clearer contractual line but dependence on the MNP&#x27;s assurance system; independent visibility must be retained</td></tr><tr><th scope="row">Concentration and market risk</th><td>Highest; contractual power, data and infrastructure concentrate in one provider, and smaller and civil society organisations need proportionate routes to participate</td></tr><tr><th scope="row">Principal architectural weakness</th><td>An additional corporate tier imposing uniformity without local ownership</td></tr><tr><th scope="row">Transition position</th><td>End state of the consolidation path; exit arrangements need defining before entry</td></tr></tbody></table>
+<p>Services and funding streams are progressively brought under a single population-based MNP Contract. The MNP assumes accountability for outcomes across the footprint and subcontracts neighbourhood-level primary medical services to SNPs or PCNs. Accountability is clearer and pathway redesign becomes possible, but contractual power, financial risk, data and assurance obligations concentrate in one provider. The characteristic failure is that the MNP becomes an additional corporate tier, using subcontract compliance and shared platforms to impose uniformity without preserving local relationships and professional ownership. The ICB gains a clearer contractual line and becomes dependent on the MNP&#x27;s assurance system, so it must retain independent visibility of quality, finance and subcontractor performance.</p>
+</section>
+</section>
+<section id="comparison"><h2>Option comparison</h2>
+<p>The same characteristics, read across the options. This is the delineation the consultation asks readers to form a view on.</p>
+<table class="simple"><thead><tr><th>Characteristic</th><th>OPT-A</th><th>OPT-B</th><th>OPT-C</th><th>OPT-D</th></tr></thead><tbody>
+<tr><th scope="row">Contract position</th><td>ICB holds all existing contracts; PCN DES continues with locally added services by national agreement</td><td>ICB holds a direct SNP Contract alongside existing community and acute contracts</td><td>ICB continues to hold most underlying service contracts; MNP holds a coordination and limited direct-service contract</td><td>Services and funding progressively consolidate into a single population-based MNP Contract</td></tr>
+<tr><th scope="row">Control of resources</th><td>Unchanged; resources sit with existing contract holders</td><td>SNP controls the resources within its own contract only</td><td>Resources remain with existing providers; the MNP influences rather than directs</td><td>MNP controls through direct delivery, subcontracting, budget allocation, incentives and provider management</td></tr>
+<tr><th scope="row">Locus of accountability for outcomes</th><td>ICB, with no single provider accountable for the neighbourhood population</td><td>SNP for its neighbourhood; ICB for everything beyond it</td><td>Ambiguous by construction: MNP accountable for coordination, providers accountable for delivery</td><td>MNP for the whole multi-neighbourhood footprint</td></tr>
+<tr><th scope="row">Where local clinical leadership sits</th><td>PCN clinical director and constituent practices</td><td>SNP, closest to the registered population</td><td>SNP and practices; MNP supports and should not displace</td><td>SNP under subcontract; the risk of displacement by the lead provider is highest here</td></tr>
+<tr><th scope="row">Scale capabilities: analytics, 24/7 cover, specialist pools</th><td>Dependent on ICB or existing at-scale providers; no neighbourhood route</td><td>Weakest; individual SNPs rarely sustain these at neighbourhood scale</td><td>MNP provides as a shared service while resources remain elsewhere</td><td>Strongest; the principal architectural argument for this option</td></tr>
+<tr><th scope="row">Provider resilience and fill-in</th><td>ICB intervention only, typically reactive</td><td>ICB must provide the support and fill-in mechanism; the SNP cannot self-insure</td><td>MNP fills selected gaps where commissioned; trigger and funding must be predefined</td><td>MNP is expected to deliver directly where an SNP declines or is unable</td></tr>
+<tr><th scope="row">Information and platform responsibility</th><td>Distributed across existing providers and ICB platforms</td><td>SNP depends on cross-provider information it does not control; fragmentation risk is high</td><td>MNP may operate shared services without holding the underlying contracts</td><td>MNP requires detailed person, activity, cost, workforce, quality and outcome data across all subcontractors, with strong lineage and access control</td></tr>
+<tr><th scope="row">Assurance implication for the ICB</th><td>Direct assurance of each provider; familiar and fragmented</td><td>Direct assurance of the SNP plus all other providers separately</td><td>Must assure underlying providers and the MNP, and distinguish failure of coordination from failure of delivery</td><td>Clearer contractual line but dependence on the MNP&#x27;s assurance system; independent visibility must be retained</td></tr>
+<tr><th scope="row">Concentration and market risk</th><td>None introduced</td><td>Low; risk is fragmentation rather than concentration</td><td>Moderate; coordination authority concentrates without resources</td><td>Highest; contractual power, data and infrastructure concentrate in one provider, and smaller and civil society organisations need proportionate routes to participate</td></tr>
+<tr><th scope="row">Principal architectural weakness</th><td>Cross-organisational capabilities have no contractual home</td><td>Accountability without authority over other participants&#x27; resources</td><td>Separation of coordination accountability from control of resources</td><td>An additional corporate tier imposing uniformity without local ownership</td></tr>
+<tr><th scope="row">Transition position</th><td>Status quo; can precede any of the others</td><td>Can stand alone or later sit beneath an MNP as a mandated subcontract</td><td>Explicitly anticipated as a stepping stone to the lead provider model</td><td>End state of the consolidation path; exit arrangements need defining before entry</td></tr>
+</tbody></table>
+<p>Option keys: OPT-A is Neighbourhood Option 1: Vary the current PCN DES; OPT-B is Neighbourhood Option 2: Commission SNPs directly; OPT-C is Neighbourhood Option 3 with MNP Option 1: MNP coordination model; OPT-D is Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</p>
+</section>
+<section id="allocation"><h2>Capability allocation matrix</h2>
+<p>Which role principally holds each capability under each option. Every capability is required under every option; the matrix shows only where authority for it sits. Two rows do not move at all, and they are the most instructive rows in the table: population attribution stays with the commissioner because it determines what every contract means, and safeguarding and statutory duty discharge stays with the local authority because statutory accountability does not transfer with a delivery arrangement.</p>
+<table class="simple"><thead><tr><th>Capability</th><th>OPT-A</th><th>OPT-B</th><th>OPT-C</th><th>OPT-D</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#CAP-01">Population Health Management</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-02">Population Attribution and Footprint Definition</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td></tr>
+<tr><th scope="row"><a href="#CAP-03">Access, Triage and Navigation</a></th><td><a href="#ROL-PCN">Primary Care Network</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-04">Holistic Assessment and Personalised Care Planning</a></th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr>
+<tr><th scope="row"><a href="#CAP-05">Proactive and Anticipatory Care</a></th><td><a href="#ROL-PCN">Primary Care Network</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-06">Multidisciplinary Care Coordination</a></th><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td><td><a href="#ROL-INT">Integrated Neighbourhood Team</a></td></tr>
+<tr><th scope="row"><a href="#CAP-07">Urgent Neighbourhood Response</a></th><td><a href="#ROL-PROV">Other Statutory and Independent Providers</a></td><td><a href="#ROL-PROV">Other Statutory and Independent Providers</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-08">Medicines Optimisation</a></th><td><a href="#ROL-PCN">Primary Care Network</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-09">Specialist and Diagnostic Integration</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-10">Community Partnership and Co-production</a></th><td><a href="#ROL-PCN">Primary Care Network</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td><td><a href="#ROL-SNP">Single Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-11">Safeguarding and Statutory Duty Discharge</a></th><td><a href="#ROL-LA">Local Authority</a></td><td><a href="#ROL-LA">Local Authority</a></td><td><a href="#ROL-LA">Local Authority</a></td><td><a href="#ROL-LA">Local Authority</a></td></tr>
+<tr><th scope="row"><a href="#CAP-12">Outcomes Management and Improvement</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-13">Contract Management and Incentive Distribution</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-14">Provider Resilience and Fill-In Delivery</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+<tr><th scope="row"><a href="#CAP-15">Shared Digital and Data Services</a></th><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-ICB">Integrated Care Board</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td><td><a href="#ROL-MNP">Multi-Neighbourhood Provider</a></td></tr>
+</tbody></table>
+<p>Read down a column and the shape of each option appears. Read across a row and the question the consultation is really asking becomes visible: not which organisational form is better, but at what scale each capability should be exercised, and whether the party accountable for it will hold the authority and the information to exercise it.</p>
+</section>
+<section id="statistics" class="appendix"><h2>Model statistics</h2>
+<table class="simple"><thead><tr><th>Element type</th><th>Count</th></tr></thead><tbody><tr><td>ApplicationService</td><td>8</td></tr><tr><td>BusinessActor</td><td>7</td></tr><tr><td>BusinessObject</td><td>22</td></tr><tr><td>BusinessRole</td><td>3</td></tr><tr><td>Capability</td><td>15</td></tr><tr><td>Contract</td><td>7</td></tr><tr><td>Grouping</td><td>4</td></tr><tr><td>Requirement</td><td>11</td></tr><tr><td>ValueStream</td><td>7</td></tr><tr><td><strong>Total</strong></td><td><strong>84</strong></td></tr></tbody></table>
+<table class="simple"><thead><tr><th>Relationship type</th><th>Count</th></tr></thead><tbody><tr><td>Aggregation</td><td>17</td></tr><tr><td>Assignment</td><td>60</td></tr><tr><td>Association</td><td>70</td></tr><tr><td>Influence</td><td>22</td></tr><tr><td>Realization</td><td>22</td></tr><tr><td>Serving</td><td>22</td></tr><tr><td><strong>Total</strong></td><td><strong>213</strong></td></tr></tbody></table>
+<p>Allocation relationships carry the option they apply under as a property, so a view in the modelling tool can be filtered to a single option without duplicating the capability model.</p>
+</section>
+<section id="index" class="appendix"></section>
+</body>
+</html>

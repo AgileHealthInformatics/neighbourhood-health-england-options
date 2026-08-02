@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Model.xsd"
+       identifier="id-neighbourhood-health">
+  <name xml:lang="en">Neighbourhood Health England: Invariant Architecture and Contracting Options</name>
+  <documentation xml:lang="en">An ArchiMate model of the emerging neighbourhood health operating model in England, separating the invariant business architecture from the contracting and organisational options under consultation. Value streams, capabilities, information concepts, digital services and control requirements are modelled once. Four options are modelled as groupings that reallocate the same capabilities between the same roles under different contract instruments. Assignment relationships carry the option they apply under, so a view can be filtered to a single option.</documentation>
+  <elements>
+    <element identifier="VS-01" xsi:type="ValueStream">
+      <name xml:lang="en">Stay Well</name>
+      <documentation xml:lang="en">Keeping a person well in their own community through prevention, health promotion, community assets, immunisation, screening and the wider determinants that sit largely outside NHS control. This stream is the one most dependent on parties the NHS does not commission, which is why local authority and civil society participation is architecturally load-bearing rather than desirable.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-02" xsi:type="ValueStream">
+      <name xml:lang="en">Identify Emerging Need</name>
+      <documentation xml:lang="en">Finding people whose risk is rising before they present, through segmentation, risk stratification, case finding and professional recognition. This stream is the principal justification for person-level longitudinal linked data and is unachievable without it, so it is the stream most exposed to the maturity of the information layer under any contracting option.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-03" xsi:type="ValueStream">
+      <name xml:lang="en">Access and Navigate Support</name>
+      <documentation xml:lang="en">Receiving a request for help through any channel, understanding it, prioritising it and routing it to the right professional or service. The stream where continuity is most often won or lost, and where the registered list and the resident population diverge most visibly.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-04" xsi:type="ValueStream">
+      <name xml:lang="en">Coordinate Complex Care</name>
+      <documentation xml:lang="en">Holding a person with several concurrent needs coherently across professions, organisations and statutory regimes, through the integrated neighbourhood team, a shared plan and a named coordinator. The stream that the contracting options affect most, because it depends on authority over resources the contract holder may not employ.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-05" xsi:type="ValueStream">
+      <name xml:lang="en">Recover and Remain Independent</name>
+      <documentation xml:lang="en">Intermediate care, rehabilitation, reablement and Home First: restoring function after deterioration or admission and sustaining independence. Depends on joint health and social care capacity that no single contract in any option controls.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-06" xsi:type="ValueStream">
+      <name xml:lang="en">Respond to Urgent Deterioration</name>
+      <documentation xml:lang="en">Recognising and responding to acute or escalating need through single points of access, urgent community response, hospital at home and specialist advice, with closed-loop handover to ambulance and acute services. The stream with the strongest real-time information requirement and the weakest tolerance for coordination that depends on goodwill.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="VS-07" xsi:type="ValueStream">
+      <name xml:lang="en">Learn and Improve</name>
+      <documentation xml:lang="en">Measuring outcomes, comparing them, understanding variation and changing practice. Depends on outcome definitions and attribution rules being stable enough to compare across neighbourhoods, which is a metadata problem before it is an analytics one.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-01" xsi:type="Capability">
+      <name xml:lang="en">Population Health Management</name>
+      <documentation xml:lang="en">Understanding the needs, risks, assets and inequalities of a defined population; segmentation, risk stratification and case finding. Policy makes this the first of the six foundational components of neighbourhood health, and it requires person-level longitudinal linked datasets spanning general practice, community, mental health, acute, social care and public health. Method and metadata require assurance regardless of who performs the analysis, because a segmentation that is not interpretable locally cannot drive local delivery.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-02" xsi:type="Capability">
+      <name xml:lang="en">Population Attribution and Footprint Definition</name>
+      <documentation xml:lang="en">Determining which people belong to which neighbourhood, contract, indicator and budget, on what date and from which source. The conceptual keystone of the whole architecture. The registered list anchors general practice and SNP eligibility while health and wellbeing planning is grounded in residents and natural communities, and people routinely cross both. Without versioned attribution rules a population-based contract becomes numerically precise and conceptually ambiguous.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-03" xsi:type="Capability">
+      <name xml:lang="en">Access, Triage and Navigation</name>
+      <documentation xml:lang="en">Providing equitable digital, telephone and face-to-face access, gathering structured information, triaging by risk and complexity, and routing to the right professional or service while supporting continuity. The capability most visible to the public and the one where common platforms offer the clearest scale benefit and the clearest risk of displacing local practice.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-04" xsi:type="Capability">
+      <name xml:lang="en">Holistic Assessment and Personalised Care Planning</name>
+      <documentation xml:lang="en">Undertaking assessment across health and social needs, agreeing goals with the person, and producing and revising a care plan that other parties can read and act upon. The plan is a shared object that no single organisation owns, which makes plan versioning and access a first-order architectural requirement rather than a system feature.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-05" xsi:type="Capability">
+      <name xml:lang="en">Proactive and Anticipatory Care</name>
+      <documentation xml:lang="en">Acting on identified risk before deterioration, through structured review, self-management support and preventive intervention for priority cohorts. Depends on both the population health capability upstream and sustained professional relationships downstream, which is why it is difficult to deliver through scale alone.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-06" xsi:type="Capability">
+      <name xml:lang="en">Multidisciplinary Care Coordination</name>
+      <documentation xml:lang="en">Convening and sustaining the integrated neighbourhood team for a cohort or an individual: case lists, multidisciplinary decisions, a named coordinator, tasks and follow-up across organisational boundaries. The integrated team is a delivery collaboration rather than a legal entity, so this capability is exercised by people whose employers are not party to the contract that is accountable for it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-07" xsi:type="Capability">
+      <name xml:lang="en">Urgent Neighbourhood Response</name>
+      <documentation xml:lang="en">Responding to escalating need through single points of access, urgent community response, hospital at home and virtual wards, with explicit interfaces to NHS 111, ambulance and acute services. Requires real-time capacity visibility and closed-loop handover, and benefits from a scale of operation a single neighbourhood rarely sustains.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-08" xsi:type="Capability">
+      <name xml:lang="en">Medicines Optimisation</name>
+      <documentation xml:lang="en">Prescribing, structured medication review, reconciliation across transitions and pharmacy-delivered prevention and minor illness services. Depends on structured medication information and a feedback path to prescribers that crosses provider boundaries.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-09" xsi:type="Capability">
+      <name xml:lang="en">Specialist and Diagnostic Integration</name>
+      <documentation xml:lang="en">Bringing outpatient follow-up, diagnostics, advice and guidance and specialist input into neighbourhood settings under shared pathway rules. Requires an acute relationship that neither an SNP nor an MNP holds by contract, so it is achieved through pathway agreement rather than through contractual authority.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-10" xsi:type="Capability">
+      <name xml:lang="en">Community Partnership and Co-production</name>
+      <documentation xml:lang="en">Building and sustaining relationships with residents, carers, community organisations and civil society, and co-producing priorities and plans. This capability is grounded in proximity and cannot be delivered at a distance, which makes it the clearest test of whether a scale organisation is supporting local ownership or displacing it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-11" xsi:type="Capability">
+      <name xml:lang="en">Safeguarding and Statutory Duty Discharge</name>
+      <documentation xml:lang="en">Meeting safeguarding, mental capacity, children's and public health statutory duties across a multi-agency architecture. These duties attach to statutory bodies and are not transferred by a contract, so every option must route around them rather than absorb them.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-12" xsi:type="Capability">
+      <name xml:lang="en">Outcomes Management and Improvement</name>
+      <documentation xml:lang="en">Defining, measuring, comparing and acting on outcomes for a population. Comparability depends on stable definitions and attribution, so this capability is constrained by the metadata layer irrespective of which organisation performs it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-13" xsi:type="Capability">
+      <name xml:lang="en">Contract Management and Incentive Distribution</name>
+      <documentation xml:lang="en">Holding, varying, monitoring and settling contracts and subcontracts, and calculating and distributing incentive payments among providers. The capability whose location differs most sharply between the options, and the one where transparency of calculation, attribution and dispute resolution determines whether providers accept the arrangement.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-14" xsi:type="Capability">
+      <name xml:lang="en">Provider Resilience and Fill-In Delivery</name>
+      <documentation xml:lang="en">Sustaining delivery when a practice withdraws, a provider fails or key individuals are lost, including stepping in to deliver directly. The trigger, scope, duration and funding for intervention must be predefined, or the capability exists on paper and is improvised in practice.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="CAP-15" xsi:type="Capability">
+      <name xml:lang="en">Shared Digital and Data Services</name>
+      <documentation xml:lang="en">Providing the shared record retrieval, structured messaging, directory and routing, shared workflow, analytics, identity and access management, terminology and metadata services on which every other capability depends. The architecture should avoid locking this layer to any one provider contract, because a change of provider form would then require the information layer to be rebuilt.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Strategy</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; allocation varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-01" xsi:type="BusinessObject">
+      <name xml:lang="en">Person</name>
+      <documentation xml:lang="en">The individual receiving or eligible for care, identified consistently across health, social care and wider services. Identity is the precondition for every other concept here, and the parties that must agree about it are not under common control.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-02" xsi:type="BusinessObject">
+      <name xml:lang="en">Household</name>
+      <documentation xml:lang="en">The people a person lives with and depends on. Significant for prevention, safeguarding and social care, and largely unrepresented in NHS systems, so it is reconstructed by professionals when it matters.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-03" xsi:type="BusinessObject">
+      <name xml:lang="en">Neighbourhood</name>
+      <documentation xml:lang="en">A defined footprint agreed by the health and wellbeing board, normally around 50,000 people. A planning and contracting construct rather than an administrative boundary, and it must be versioned because it will change.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-04" xsi:type="BusinessObject">
+      <name xml:lang="en">Population</name>
+      <documentation xml:lang="en">The set of people for whom a party is responsible, defined either by registered list or by residence. The two definitions do not coincide and both are in use, which is the origin of most attribution ambiguity in the model.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-05" xsi:type="BusinessObject">
+      <name xml:lang="en">Cohort</name>
+      <documentation xml:lang="en">A group defined by shared need, risk or condition for whom a specific offer is designed. Cohort definitions vary locally by design, which is a strength for relevance and a problem for comparison.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-06" xsi:type="BusinessObject">
+      <name xml:lang="en">Need</name>
+      <documentation xml:lang="en">An assessed requirement for support, spanning clinical, functional, social and environmental dimensions. Expressed in different vocabularies by each participating profession and statutory regime.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-07" xsi:type="BusinessObject">
+      <name xml:lang="en">Risk Score</name>
+      <documentation xml:lang="en">A calculated estimate of the likelihood of deterioration or of an adverse event. Its method and its metadata require assurance, because a score that cannot be interpreted locally will not be acted upon locally.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-08" xsi:type="BusinessObject">
+      <name xml:lang="en">Inequality Measure</name>
+      <documentation xml:lang="en">A measure of differential access, experience or outcome between groups within the population. The measure against which the model's principal policy purpose is judged.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-09" xsi:type="BusinessObject">
+      <name xml:lang="en">Community Asset</name>
+      <documentation xml:lang="en">A non-service resource in the community that supports wellbeing. Held by local authorities and civil society, rarely in NHS systems, and central to the Stay Well value stream.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-10" xsi:type="BusinessObject">
+      <name xml:lang="en">Assessment</name>
+      <documentation xml:lang="en">A recorded professional judgement of a person's needs, risks and circumstances. Performed by several professions under different statutory regimes, and repeated rather than retrieved where information does not cross boundaries.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-11" xsi:type="BusinessObject">
+      <name xml:lang="en">Goal</name>
+      <documentation xml:lang="en">What the person and the team intend the care to achieve, expressed in the person's terms. The anchor of personalised care and the concept most often absent from structured records.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-12" xsi:type="BusinessObject">
+      <name xml:lang="en">Care Plan</name>
+      <documentation xml:lang="en">The agreed course of care, held as a shared object across contributing organisations. Plan versioning, authorship and access are explicit control requirements: without them the plan fragments into several local documents that do not reference each other.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-13" xsi:type="BusinessObject">
+      <name xml:lang="en">Task</name>
+      <documentation xml:lang="en">A discrete unit of work assigned to a person or team, with an owner and a completion state. The mechanism by which multidisciplinary coordination becomes accountable rather than conversational.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-14" xsi:type="BusinessObject">
+      <name xml:lang="en">Referral</name>
+      <documentation xml:lang="en">A request to transfer or share care. Referral closure is an explicit control requirement here, which is a direct response to the open-loop problem that characterises current arrangements.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-15" xsi:type="BusinessObject">
+      <name xml:lang="en">Encounter</name>
+      <documentation xml:lang="en">A contact between a person and a service, wherever it occurs. The unit at which activity, cost and much clinical content attach.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-16" xsi:type="BusinessObject">
+      <name xml:lang="en">Service</name>
+      <documentation xml:lang="en">A defined offer available to a population, with a specification, a scope and a provider. The unit at which contracts and subcontracts bite.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-17" xsi:type="BusinessObject">
+      <name xml:lang="en">Provider</name>
+      <documentation xml:lang="en">An organisation delivering services, whether NHS, local authority, independent, community pharmacy or civil society. Providers persist as actors under every option; only their contractual relationships change.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-18" xsi:type="BusinessObject">
+      <name xml:lang="en">Contract</name>
+      <documentation xml:lang="en">The legal instrument allocating scope, funding, outcomes and accountability. The concept that differs between options, and the only layer that the consultation actually proposes to change.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-19" xsi:type="BusinessObject">
+      <name xml:lang="en">Budget and Resource Allocation</name>
+      <documentation xml:lang="en">The financial envelope attached to a population, service or contract, and the rules by which it is distributed. Whether resources move with accountability is the sharpest practical difference between the MNP options.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-20" xsi:type="BusinessObject">
+      <name xml:lang="en">Outcome Measure</name>
+      <documentation xml:lang="en">A defined measure of the result of care for a person or population, with a specification of numerator, denominator, attribution and timing. Comparability across neighbourhoods depends entirely on this specification being stable.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-21" xsi:type="BusinessObject">
+      <name xml:lang="en">Metadata</name>
+      <documentation xml:lang="en">The definitions, provenance, lineage, versioning and permitted use that accompany every concept above. The layer that must remain stable across a change of provider form, because if it does not, changing contract type requires the business semantics to be redesigned.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="INF-22" xsi:type="BusinessObject">
+      <name xml:lang="en">Attribution Rule</name>
+      <documentation xml:lang="en">The versioned statement of which population is included in a given service, contract, indicator or budget, on what date, from which source, and how exceptions are handled. Named separately from metadata because it is the specific artefact whose absence makes population-based contracting ambiguous.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-01" xsi:type="ApplicationService">
+      <name xml:lang="en">Shared Record Retrieval</name>
+      <documentation xml:lang="en">Retrieval of information held in other organisations' systems at the point of care. The precondition for assessment and coordination without re-elicitation.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-02" xsi:type="ApplicationService">
+      <name xml:lang="en">Structured Messaging</name>
+      <documentation xml:lang="en">Movement of structured clinical and administrative information between systems, including referral and result flows requiring closure.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-03" xsi:type="ApplicationService">
+      <name xml:lang="en">Directory and Routing</name>
+      <documentation xml:lang="en">Authoritative service, provider and professional directories, and the routing rules that turn a triage decision into a destination.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-04" xsi:type="ApplicationService">
+      <name xml:lang="en">Shared Workflow and Task Management</name>
+      <documentation xml:lang="en">Case lists, tasks, ownership and completion state visible across organisational boundaries. The service that makes the integrated team accountable rather than merely convened.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-05" xsi:type="ApplicationService">
+      <name xml:lang="en">Population Analytics and Segmentation</name>
+      <documentation xml:lang="en">Linked longitudinal analysis, segmentation, risk stratification and case finding, with methods and metadata open to local interpretation.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-06" xsi:type="ApplicationService">
+      <name xml:lang="en">Citizen Access</name>
+      <documentation xml:lang="en">Access for people and carers to their record, plan, appointments and services, including through the NHS App.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-07" xsi:type="ApplicationService">
+      <name xml:lang="en">Identity and Access Management</name>
+      <documentation xml:lang="en">Authentication, authorisation and legitimate relationship control across organisations. The service on which lawful cross-boundary access depends, and the one most affected by concentrating or distributing contract holding.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="SVC-08" xsi:type="ApplicationService">
+      <name xml:lang="en">Terminology and Metadata Services</name>
+      <documentation xml:lang="en">Code systems, value sets, outcome definitions, attribution rules and their versions. The layer that must be governed above the level of any single provider contract.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Application</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant; provider of the service varies by option</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-01" xsi:type="Requirement">
+      <name xml:lang="en">Consistent Identity</name>
+      <documentation xml:lang="en">The same person must be identifiable across general practice, community, mental health, acute, social care and public health information.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-02" xsi:type="Requirement">
+      <name xml:lang="en">Lawful Access</name>
+      <documentation xml:lang="en">Access across organisational boundaries must have a lawful basis, and that basis must be operable at the point of access rather than asserted in an agreement nobody can enforce.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-03" xsi:type="Requirement">
+      <name xml:lang="en">Clinical Safety</name>
+      <documentation xml:lang="en">Clinical risk management must cover cross-organisational workflow, not only individual systems, because the hazards of this model arise between organisations.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-04" xsi:type="Requirement">
+      <name xml:lang="en">Referral Closure</name>
+      <documentation xml:lang="en">Every referral must have a determinable state, and an unclosed loop must be detectable by someone accountable for closing it.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-05" xsi:type="Requirement">
+      <name xml:lang="en">Plan Versioning</name>
+      <documentation xml:lang="en">The care plan must carry version, authorship and currency so that parties reading it know whether they are acting on the agreed position.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-06" xsi:type="Requirement">
+      <name xml:lang="en">Provenance and Lineage</name>
+      <documentation xml:lang="en">Every fact and every derived measure must carry its source and transformation history, or cross-organisational analysis cannot be relied upon.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-07" xsi:type="Requirement">
+      <name xml:lang="en">Outcome Definition Stability</name>
+      <documentation xml:lang="en">Outcome measures must be specified sufficiently that they remain comparable across neighbourhoods and across a change of provider form.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-08" xsi:type="Requirement">
+      <name xml:lang="en">Audit</name>
+      <documentation xml:lang="en">Access and action must be auditable across organisations, not only within each one.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-09" xsi:type="Requirement">
+      <name xml:lang="en">Incident Management</name>
+      <documentation xml:lang="en">Incidents arising in cross-organisational workflow must have a route to a party able to act, which is not automatic where accountability and employment differ.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-10" xsi:type="Requirement">
+      <name xml:lang="en">Business Continuity</name>
+      <documentation xml:lang="en">Delivery must survive the failure or withdrawal of a participant, which is a live risk at neighbourhood scale.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="REQ-11" xsi:type="Requirement">
+      <name xml:lang="en">Supplier Assurance</name>
+      <documentation xml:lang="en">Shared platforms and analytics supplied under any contract must be assurable by the commissioner independently of the provider that operates them.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Motivation</value></property>
+        <property propertyDefinitionRef="nprop-2"><value xml:lang="en">Invariant across options</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-ICB" xsi:type="BusinessActor">
+      <name xml:lang="en">Integrated Care Board</name>
+      <documentation xml:lang="en">Strategic commissioner and NHS contract authority. Defines population, service scope, procurement route, outcomes, funding and assurance, and remains accountable for commissioned NHS services under every option. The ICB's accountability does not diminish when an MNP takes a lead-provider contract; its assurance task changes shape and becomes dependent on the MNP's own assurance system.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-HWB" xsi:type="BusinessActor">
+      <name xml:lang="en">Health and Wellbeing Board</name>
+      <documentation xml:lang="en">Place-level collective leadership with local government. Agrees neighbourhood footprints, joint priorities and the local neighbourhood health plan. Provides the democratic legitimacy that no provider contract confers, and is unaffected by the choice between contracting options.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-MNP" xsi:type="BusinessRole">
+      <name xml:lang="en">Multi-Neighbourhood Provider</name>
+      <documentation xml:lang="en">A provider role held by one legal entity across several neighbourhoods, typically around 250,000 people or more, possibly acting for a consortium. Plans and organises services including both primary medical and non-primary care elements, manages incentive distribution, supports consistency, and provides some services directly. Whether it coordinates or leads is the substance of the MNP option choice.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-SNP" xsi:type="BusinessRole">
+      <name xml:lang="en">Single Neighbourhood Provider</name>
+      <documentation xml:lang="en">A provider role held by a legal entity for one neighbourhood, expected to have access to the registered patient list. Delivers enhanced primary medical neighbourhood services, leads the health services within the neighbourhood team, and subcontracts to practices and other local providers. May be commissioned directly by the ICB or held under a mandated subcontract from an MNP; the consultation intends little substantive difference between the two.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-INT" xsi:type="BusinessRole">
+      <name xml:lang="en">Integrated Neighbourhood Team</name>
+      <documentation xml:lang="en">An operational collaboration rather than a legal entity or contract holder. Performs cohort-specific assessment, planning, coordination and delivery across organisational boundaries, drawing staff from general practice, community services, trusts, local government, wider services and civil society. It is the point at which the model actually integrates, and it is the element that no contract fully contains.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-GP" xsi:type="BusinessActor">
+      <name xml:lang="en">Core GP Contractor</name>
+      <documentation xml:lang="en">Independent primary medical provider continuing under GMS, PMS or APMS. The consultation explicitly does not propose changes to core GP contracts or to the services commissioned through them. Practices may participate in PCN, SNP and integrated team arrangements, and may opt into or out of elements.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-PCN" xsi:type="BusinessActor">
+      <name xml:lang="en">Primary Care Network</name>
+      <documentation xml:lang="en">The existing network arrangement under the Network Contract Directed Enhanced Service. Retaining or varying the PCN DES is itself one of the options, and PCNs may also be the practical foundation from which an SNP evolves.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-LA" xsi:type="BusinessActor">
+      <name xml:lang="en">Local Authority</name>
+      <documentation xml:lang="en">Statutory commissioner and provider retaining accountability for adult and children's social care, public health and other functions. Services may be brought into the neighbourhood architecture by agreement without transferring the underlying statutory accountability, so the local authority is a partner in every option and a subordinate in none.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-PROV" xsi:type="BusinessActor">
+      <name xml:lang="en">Other Statutory and Independent Providers</name>
+      <documentation xml:lang="en">Trusts, community providers, pharmacies, and civil society and voluntary organisations contributing staff, pathways, estate, information and services under existing contracts, new subcontracts or partnership agreements. Their proportionate route to participation is a stated design concern, particularly where an option concentrates contracting.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="ROL-IHO" xsi:type="BusinessActor">
+      <name xml:lang="en">Integrated Health Organisation</name>
+      <documentation xml:lang="en">Optional contract holder taking responsibility for resource allocation and service planning for a defined geography. Where established, an IHO would likely contract for neighbourhood health services through MNP and SNP arrangements rather than replacing them. Not required for neighbourhood health.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-GMS" xsi:type="Contract">
+      <name xml:lang="en">Core GP Contract (GMS, PMS, APMS)</name>
+      <documentation xml:lang="en">Unchanged by the consultation, which explicitly does not propose changes to core GP contracts or to the services commissioned through them. Present in every option, which is why the core primary medical record and registered list remain the operational anchor whatever else is decided.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-DES" xsi:type="Contract">
+      <name xml:lang="en">Network Contract Directed Enhanced Service (PCN DES)</name>
+      <documentation xml:lang="en">The existing nationally defined network arrangement. Retaining it, with the possibility of ICB-added local services and funding subject to national agreement, is the first neighbourhood organisation option.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-SNP" xsi:type="Contract">
+      <name xml:lang="en">SNP Contract (direct)</name>
+      <documentation xml:lang="en">A contract between the ICB and a single neighbourhood provider for enhanced primary medical neighbourhood services, with local determination of services and funding and a maintained minimum investment equivalent to the existing PCN DES. Intended as an evolution of the PCN DES rather than a replacement of core primary medical services.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-MNP" xsi:type="Contract">
+      <name xml:lang="en">MNP Contract</name>
+      <documentation xml:lang="en">A contract between the ICB and a multi-neighbourhood provider covering several neighbourhoods. Its scope differs fundamentally between the two MNP options: under coordination it is a coordination and limited direct-service contract; under lead provider it is a consolidated population-based contract carrying outcome accountability for the whole footprint.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-SUB" xsi:type="Contract">
+      <name xml:lang="en">Mandated SNP Subcontract from MNP</name>
+      <documentation xml:lang="en">A subcontract that the ICB stipulates the MNP must enter into with named SNPs. The consultation intends little or no substantive difference between this and a direct SNP Contract, because both would rest on the same Neighbourhood Directions and schedule. The difference is not in the service; it is in who holds the counterparty relationship.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-EXIST" xsi:type="Contract">
+      <name xml:lang="en">Existing Community, Acute and Wider NHS Contracts</name>
+      <documentation xml:lang="en">The contracts under which community services, trusts, pharmacies and others already operate. Whether these remain with the ICB or are consolidated into a lead-provider contract is the defining structural difference between the two MNP options.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="CON-LA" xsi:type="Contract">
+      <name xml:lang="en">Local Authority Commissioned Services and Agreements</name>
+      <documentation xml:lang="en">Local authority contracts and the agreements by which some of those services may, by agreement, come within an MNP or SNP contract. The statutory accountability behind them does not transfer with the delivery responsibility.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Business</value></property>
+      </properties>
+    </element>
+    <element identifier="OPT-A" xsi:type="Grouping">
+      <name xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</name>
+      <documentation xml:lang="en">Retain the nationally defined PCN DES entitlements and requirements, allowing ICBs to add local services and funding with national agreement. The least disruptive route and the only one requiring no new contract form. Architecturally it leaves the existing allocation of authority untouched: the ICB holds the contracts, the PCN convenes, and integration continues to depend on relationships rather than on instruments. Its limitation is that the cross-organisational capabilities the model requires, notably coordination of complex care and provider resilience, have no contractual home, so they are exercised by influence or not at all.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Other</value></property>
+        <property propertyDefinitionRef="nprop-3"><value xml:lang="en">Axis 1: neighbourhood organisation</value></property>
+        <property propertyDefinitionRef="nprop-4"><value xml:lang="en">ICB holds all existing contracts; PCN DES continues with locally added services by national agreement</value></property>
+        <property propertyDefinitionRef="nprop-5"><value xml:lang="en">Unchanged; resources sit with existing contract holders</value></property>
+        <property propertyDefinitionRef="nprop-6"><value xml:lang="en">ICB, with no single provider accountable for the neighbourhood population</value></property>
+        <property propertyDefinitionRef="nprop-7"><value xml:lang="en">PCN clinical director and constituent practices</value></property>
+        <property propertyDefinitionRef="nprop-8"><value xml:lang="en">Dependent on ICB or existing at-scale providers; no neighbourhood route</value></property>
+        <property propertyDefinitionRef="nprop-9"><value xml:lang="en">ICB intervention only, typically reactive</value></property>
+        <property propertyDefinitionRef="nprop-10"><value xml:lang="en">Distributed across existing providers and ICB platforms</value></property>
+        <property propertyDefinitionRef="nprop-11"><value xml:lang="en">Direct assurance of each provider; familiar and fragmented</value></property>
+        <property propertyDefinitionRef="nprop-12"><value xml:lang="en">None introduced</value></property>
+        <property propertyDefinitionRef="nprop-13"><value xml:lang="en">Cross-organisational capabilities have no contractual home</value></property>
+        <property propertyDefinitionRef="nprop-14"><value xml:lang="en">Status quo; can precede any of the others</value></property>
+      </properties>
+    </element>
+    <element identifier="OPT-B" xsi:type="Grouping">
+      <name xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</name>
+      <documentation xml:lang="en">The ICB contracts directly with a single neighbourhood provider, determining local services and funding and maintaining a minimum investment equivalent to the existing PCN DES. The SNP may subcontract to other organisations. This places contractual accountability closest to the registered population and to local clinical leadership. The structural risk is asymmetry between accountability and authority: the SNP may be answerable for outcomes that depend on staff, systems and services owned by other participants in the integrated team, and on analytics and contracting capability it may not possess at neighbourhood scale.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Other</value></property>
+        <property propertyDefinitionRef="nprop-3"><value xml:lang="en">Axis 1: neighbourhood organisation</value></property>
+        <property propertyDefinitionRef="nprop-4"><value xml:lang="en">ICB holds a direct SNP Contract alongside existing community and acute contracts</value></property>
+        <property propertyDefinitionRef="nprop-5"><value xml:lang="en">SNP controls the resources within its own contract only</value></property>
+        <property propertyDefinitionRef="nprop-6"><value xml:lang="en">SNP for its neighbourhood; ICB for everything beyond it</value></property>
+        <property propertyDefinitionRef="nprop-7"><value xml:lang="en">SNP, closest to the registered population</value></property>
+        <property propertyDefinitionRef="nprop-8"><value xml:lang="en">Weakest; individual SNPs rarely sustain these at neighbourhood scale</value></property>
+        <property propertyDefinitionRef="nprop-9"><value xml:lang="en">ICB must provide the support and fill-in mechanism; the SNP cannot self-insure</value></property>
+        <property propertyDefinitionRef="nprop-10"><value xml:lang="en">SNP depends on cross-provider information it does not control; fragmentation risk is high</value></property>
+        <property propertyDefinitionRef="nprop-11"><value xml:lang="en">Direct assurance of the SNP plus all other providers separately</value></property>
+        <property propertyDefinitionRef="nprop-12"><value xml:lang="en">Low; risk is fragmentation rather than concentration</value></property>
+        <property propertyDefinitionRef="nprop-13"><value xml:lang="en">Accountability without authority over other participants' resources</value></property>
+        <property propertyDefinitionRef="nprop-14"><value xml:lang="en">Can stand alone or later sit beneath an MNP as a mandated subcontract</value></property>
+      </properties>
+    </element>
+    <element identifier="OPT-C" xsi:type="Grouping">
+      <name xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</name>
+      <documentation xml:lang="en">The ICB contracts with an MNP and stipulates the SNPs the MNP must subcontract with. Existing provider contracts and their embedded resources remain with the ICB and current providers. The MNP coordinates delivery, manages agreed incentives, supports consistency and fills selected gaps. This is the least disruptive way to introduce scale, and it creates a deliberate separation between coordination accountability and control of the underlying resources. The characteristic failure is that the MNP is held responsible for outcomes while lacking direct authority over the operational resources that produce them, and the ICB must assure both the underlying providers and the MNP while distinguishing failure of coordination from failure of delivery.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Other</value></property>
+        <property propertyDefinitionRef="nprop-3"><value xml:lang="en">Axis 1 and Axis 2</value></property>
+        <property propertyDefinitionRef="nprop-4"><value xml:lang="en">ICB continues to hold most underlying service contracts; MNP holds a coordination and limited direct-service contract</value></property>
+        <property propertyDefinitionRef="nprop-5"><value xml:lang="en">Resources remain with existing providers; the MNP influences rather than directs</value></property>
+        <property propertyDefinitionRef="nprop-6"><value xml:lang="en">Ambiguous by construction: MNP accountable for coordination, providers accountable for delivery</value></property>
+        <property propertyDefinitionRef="nprop-7"><value xml:lang="en">SNP and practices; MNP supports and should not displace</value></property>
+        <property propertyDefinitionRef="nprop-8"><value xml:lang="en">MNP provides as a shared service while resources remain elsewhere</value></property>
+        <property propertyDefinitionRef="nprop-9"><value xml:lang="en">MNP fills selected gaps where commissioned; trigger and funding must be predefined</value></property>
+        <property propertyDefinitionRef="nprop-10"><value xml:lang="en">MNP may operate shared services without holding the underlying contracts</value></property>
+        <property propertyDefinitionRef="nprop-11"><value xml:lang="en">Must assure underlying providers and the MNP, and distinguish failure of coordination from failure of delivery</value></property>
+        <property propertyDefinitionRef="nprop-12"><value xml:lang="en">Moderate; coordination authority concentrates without resources</value></property>
+        <property propertyDefinitionRef="nprop-13"><value xml:lang="en">Separation of coordination accountability from control of resources</value></property>
+        <property propertyDefinitionRef="nprop-14"><value xml:lang="en">Explicitly anticipated as a stepping stone to the lead provider model</value></property>
+      </properties>
+    </element>
+    <element identifier="OPT-D" xsi:type="Grouping">
+      <name xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</name>
+      <documentation xml:lang="en">Services and funding streams are progressively brought under a single population-based MNP Contract. The MNP assumes accountability for outcomes across the footprint and subcontracts neighbourhood-level primary medical services to SNPs or PCNs. Accountability is clearer and pathway redesign becomes possible, but contractual power, financial risk, data and assurance obligations concentrate in one provider. The characteristic failure is that the MNP becomes an additional corporate tier, using subcontract compliance and shared platforms to impose uniformity without preserving local relationships and professional ownership. The ICB gains a clearer contractual line and becomes dependent on the MNP's assurance system, so it must retain independent visibility of quality, finance and subcontractor performance.</documentation>
+      <properties>
+        <property propertyDefinitionRef="nprop-1"><value xml:lang="en">Other</value></property>
+        <property propertyDefinitionRef="nprop-3"><value xml:lang="en">Axis 1 and Axis 2</value></property>
+        <property propertyDefinitionRef="nprop-4"><value xml:lang="en">Services and funding progressively consolidate into a single population-based MNP Contract</value></property>
+        <property propertyDefinitionRef="nprop-5"><value xml:lang="en">MNP controls through direct delivery, subcontracting, budget allocation, incentives and provider management</value></property>
+        <property propertyDefinitionRef="nprop-6"><value xml:lang="en">MNP for the whole multi-neighbourhood footprint</value></property>
+        <property propertyDefinitionRef="nprop-7"><value xml:lang="en">SNP under subcontract; the risk of displacement by the lead provider is highest here</value></property>
+        <property propertyDefinitionRef="nprop-8"><value xml:lang="en">Strongest; the principal architectural argument for this option</value></property>
+        <property propertyDefinitionRef="nprop-9"><value xml:lang="en">MNP is expected to deliver directly where an SNP declines or is unable</value></property>
+        <property propertyDefinitionRef="nprop-10"><value xml:lang="en">MNP requires detailed person, activity, cost, workforce, quality and outcome data across all subcontractors, with strong lineage and access control</value></property>
+        <property propertyDefinitionRef="nprop-11"><value xml:lang="en">Clearer contractual line but dependence on the MNP's assurance system; independent visibility must be retained</value></property>
+        <property propertyDefinitionRef="nprop-12"><value xml:lang="en">Highest; contractual power, data and infrastructure concentrate in one provider, and smaller and civil society organisations need proportionate routes to participate</value></property>
+        <property propertyDefinitionRef="nprop-13"><value xml:lang="en">An additional corporate tier imposing uniformity without local ownership</value></property>
+        <property propertyDefinitionRef="nprop-14"><value xml:lang="en">End state of the consolidation path; exit arrangements need defining before entry</value></property>
+      </properties>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="NREL-0001" source="CAP-01" target="VS-01" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0002" source="CAP-10" target="VS-01" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0003" source="CAP-05" target="VS-01" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0004" source="CAP-01" target="VS-02" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0005" source="CAP-02" target="VS-02" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0006" source="CAP-05" target="VS-02" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0007" source="CAP-03" target="VS-03" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0008" source="CAP-02" target="VS-03" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0009" source="CAP-10" target="VS-03" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0010" source="CAP-04" target="VS-04" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0011" source="CAP-06" target="VS-04" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0012" source="CAP-08" target="VS-04" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0013" source="CAP-11" target="VS-04" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0014" source="CAP-04" target="VS-05" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0015" source="CAP-06" target="VS-05" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0016" source="CAP-09" target="VS-05" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0017" source="CAP-07" target="VS-06" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0018" source="CAP-06" target="VS-06" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0019" source="CAP-09" target="VS-06" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0020" source="CAP-12" target="VS-07" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0021" source="CAP-01" target="VS-07" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0022" source="CAP-13" target="VS-07" xsi:type="Realization">
+      <name xml:lang="en">realises</name>
+    </relationship>
+    <relationship identifier="NREL-0023" source="CAP-01" target="INF-04" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0024" source="CAP-01" target="INF-05" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0025" source="CAP-01" target="INF-06" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0026" source="CAP-01" target="INF-07" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0027" source="CAP-01" target="INF-08" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0028" source="CAP-01" target="INF-09" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0029" source="CAP-02" target="INF-03" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0030" source="CAP-02" target="INF-04" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0031" source="CAP-02" target="INF-22" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0032" source="CAP-02" target="INF-21" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0033" source="CAP-03" target="INF-01" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0034" source="CAP-03" target="INF-14" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0035" source="CAP-03" target="INF-15" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0036" source="CAP-03" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0037" source="CAP-04" target="INF-10" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0038" source="CAP-04" target="INF-11" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0039" source="CAP-04" target="INF-12" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0040" source="CAP-04" target="INF-06" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0041" source="CAP-05" target="INF-05" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0042" source="CAP-05" target="INF-07" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0043" source="CAP-05" target="INF-12" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0044" source="CAP-05" target="INF-15" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0045" source="CAP-06" target="INF-12" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0046" source="CAP-06" target="INF-13" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0047" source="CAP-06" target="INF-14" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0048" source="CAP-06" target="INF-02" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0049" source="CAP-07" target="INF-14" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0050" source="CAP-07" target="INF-15" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0051" source="CAP-07" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0052" source="CAP-07" target="INF-13" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0053" source="CAP-08" target="INF-15" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0054" source="CAP-08" target="INF-12" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0055" source="CAP-08" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0056" source="CAP-09" target="INF-14" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0057" source="CAP-09" target="INF-15" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0058" source="CAP-09" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0059" source="CAP-09" target="INF-17" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0060" source="CAP-10" target="INF-09" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0061" source="CAP-10" target="INF-03" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0062" source="CAP-10" target="INF-02" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0063" source="CAP-11" target="INF-01" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0064" source="CAP-11" target="INF-02" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0065" source="CAP-11" target="INF-10" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0066" source="CAP-12" target="INF-20" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0067" source="CAP-12" target="INF-08" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0068" source="CAP-12" target="INF-21" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0069" source="CAP-12" target="INF-22" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0070" source="CAP-13" target="INF-18" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0071" source="CAP-13" target="INF-19" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0072" source="CAP-13" target="INF-17" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0073" source="CAP-13" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0074" source="CAP-14" target="INF-17" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0075" source="CAP-14" target="INF-18" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0076" source="CAP-14" target="INF-16" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0077" source="CAP-15" target="INF-21" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0078" source="CAP-15" target="INF-22" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0079" source="CAP-15" target="INF-01" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0080" source="CAP-15" target="INF-20" xsi:type="Association">
+      <name xml:lang="en">has information responsibility for</name>
+    </relationship>
+    <relationship identifier="NREL-0081" source="SVC-01" target="CAP-04" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0082" source="SVC-01" target="CAP-06" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0083" source="SVC-01" target="CAP-07" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0084" source="SVC-02" target="CAP-03" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0085" source="SVC-02" target="CAP-09" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0086" source="SVC-02" target="CAP-08" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0087" source="SVC-03" target="CAP-03" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0088" source="SVC-03" target="CAP-07" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0089" source="SVC-04" target="CAP-06" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0090" source="SVC-04" target="CAP-05" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0091" source="SVC-05" target="CAP-01" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0092" source="SVC-05" target="CAP-02" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0093" source="SVC-05" target="CAP-12" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0094" source="SVC-06" target="CAP-03" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0095" source="SVC-06" target="CAP-04" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0096" source="SVC-06" target="CAP-10" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0097" source="SVC-07" target="CAP-06" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0098" source="SVC-07" target="CAP-04" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0099" source="SVC-07" target="CAP-15" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0100" source="SVC-08" target="CAP-12" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0101" source="SVC-08" target="CAP-02" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0102" source="SVC-08" target="CAP-15" xsi:type="Serving">
+      <name xml:lang="en">serves</name>
+    </relationship>
+    <relationship identifier="NREL-0103" source="REQ-01" target="INF-01" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0104" source="REQ-01" target="CAP-02" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0105" source="REQ-02" target="SVC-07" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0106" source="REQ-02" target="CAP-06" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0107" source="REQ-03" target="CAP-06" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0108" source="REQ-03" target="CAP-07" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0109" source="REQ-04" target="INF-14" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0110" source="REQ-04" target="CAP-09" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0111" source="REQ-05" target="INF-12" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0112" source="REQ-05" target="CAP-04" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0113" source="REQ-06" target="INF-21" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0114" source="REQ-06" target="CAP-12" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0115" source="REQ-07" target="INF-20" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0116" source="REQ-07" target="CAP-12" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0117" source="REQ-08" target="SVC-07" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0118" source="REQ-08" target="CAP-13" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0119" source="REQ-09" target="CAP-06" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0120" source="REQ-09" target="CAP-14" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0121" source="REQ-10" target="CAP-14" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0122" source="REQ-10" target="SVC-08" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0123" source="REQ-11" target="CAP-15" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0124" source="REQ-11" target="CAP-13" xsi:type="Influence">
+      <name xml:lang="en">constrains</name>
+    </relationship>
+    <relationship identifier="NREL-0125" source="CON-GMS" target="ROL-GP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0126" source="CON-DES" target="ROL-PCN" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0127" source="CON-DES" target="ROL-GP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0128" source="CON-SNP" target="ROL-SNP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0129" source="CON-SNP" target="ROL-ICB" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0130" source="CON-MNP" target="ROL-MNP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0131" source="CON-MNP" target="ROL-ICB" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0132" source="CON-SUB" target="ROL-MNP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0133" source="CON-SUB" target="ROL-SNP" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0134" source="CON-EXIST" target="ROL-PROV" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0135" source="CON-EXIST" target="ROL-ICB" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0136" source="CON-LA" target="ROL-LA" xsi:type="Association">
+      <name xml:lang="en">is held by or binds</name>
+    </relationship>
+    <relationship identifier="NREL-0137" source="OPT-A" target="CON-GMS" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0138" source="OPT-A" target="CON-DES" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0139" source="OPT-A" target="CON-EXIST" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0140" source="OPT-A" target="CON-LA" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0141" source="OPT-B" target="CON-GMS" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0142" source="OPT-B" target="CON-SNP" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0143" source="OPT-B" target="CON-EXIST" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0144" source="OPT-B" target="CON-LA" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0145" source="OPT-C" target="CON-GMS" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0146" source="OPT-C" target="CON-MNP" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0147" source="OPT-C" target="CON-SUB" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0148" source="OPT-C" target="CON-EXIST" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0149" source="OPT-C" target="CON-LA" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0150" source="OPT-D" target="CON-GMS" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0151" source="OPT-D" target="CON-MNP" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0152" source="OPT-D" target="CON-SUB" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0153" source="OPT-D" target="CON-LA" xsi:type="Aggregation">
+      <name xml:lang="en">operates under</name>
+    </relationship>
+    <relationship identifier="NREL-0154" source="ROL-ICB" target="CAP-01" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0155" source="ROL-ICB" target="CAP-01" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0156" source="ROL-MNP" target="CAP-01" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0157" source="ROL-MNP" target="CAP-01" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0158" source="ROL-ICB" target="CAP-02" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0159" source="ROL-ICB" target="CAP-02" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0160" source="ROL-ICB" target="CAP-02" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0161" source="ROL-ICB" target="CAP-02" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0162" source="ROL-PCN" target="CAP-03" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0163" source="ROL-SNP" target="CAP-03" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0164" source="ROL-SNP" target="CAP-03" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0165" source="ROL-SNP" target="CAP-03" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0166" source="ROL-INT" target="CAP-04" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0167" source="ROL-INT" target="CAP-04" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0168" source="ROL-INT" target="CAP-04" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0169" source="ROL-INT" target="CAP-04" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0170" source="ROL-PCN" target="CAP-05" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0171" source="ROL-SNP" target="CAP-05" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0172" source="ROL-SNP" target="CAP-05" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0173" source="ROL-SNP" target="CAP-05" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0174" source="ROL-INT" target="CAP-06" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0175" source="ROL-INT" target="CAP-06" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0176" source="ROL-INT" target="CAP-06" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0177" source="ROL-INT" target="CAP-06" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0178" source="ROL-PROV" target="CAP-07" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0179" source="ROL-PROV" target="CAP-07" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0180" source="ROL-MNP" target="CAP-07" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0181" source="ROL-MNP" target="CAP-07" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0182" source="ROL-PCN" target="CAP-08" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0183" source="ROL-SNP" target="CAP-08" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0184" source="ROL-MNP" target="CAP-08" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0185" source="ROL-MNP" target="CAP-08" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0186" source="ROL-ICB" target="CAP-09" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0187" source="ROL-ICB" target="CAP-09" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0188" source="ROL-MNP" target="CAP-09" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0189" source="ROL-MNP" target="CAP-09" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0190" source="ROL-PCN" target="CAP-10" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0191" source="ROL-SNP" target="CAP-10" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0192" source="ROL-SNP" target="CAP-10" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0193" source="ROL-SNP" target="CAP-10" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0194" source="ROL-LA" target="CAP-11" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0195" source="ROL-LA" target="CAP-11" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0196" source="ROL-LA" target="CAP-11" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0197" source="ROL-LA" target="CAP-11" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0198" source="ROL-ICB" target="CAP-12" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0199" source="ROL-ICB" target="CAP-12" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0200" source="ROL-ICB" target="CAP-12" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0201" source="ROL-MNP" target="CAP-12" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0202" source="ROL-ICB" target="CAP-13" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0203" source="ROL-ICB" target="CAP-13" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0204" source="ROL-MNP" target="CAP-13" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0205" source="ROL-MNP" target="CAP-13" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0206" source="ROL-ICB" target="CAP-14" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0207" source="ROL-ICB" target="CAP-14" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0208" source="ROL-MNP" target="CAP-14" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0209" source="ROL-MNP" target="CAP-14" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0210" source="ROL-ICB" target="CAP-15" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-A</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-A</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 1: Vary the current PCN DES</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0211" source="ROL-ICB" target="CAP-15" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-B</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-B</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 2: Commission SNPs directly</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0212" source="ROL-MNP" target="CAP-15" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-C</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-C</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 1: MNP coordination model</value></property>
+      </properties>
+    </relationship>
+    <relationship identifier="NREL-0213" source="ROL-MNP" target="CAP-15" xsi:type="Assignment">
+      <name xml:lang="en">holds under OPT-D</name>
+      <properties>
+        <property propertyDefinitionRef="nprop-15"><value xml:lang="en">OPT-D</value></property>
+        <property propertyDefinitionRef="nprop-16"><value xml:lang="en">Neighbourhood Option 3 with MNP Option 2: MNP lead provider model</value></property>
+      </properties>
+    </relationship>
+  </relationships>
+  <organizations>
+    <item>
+      <label xml:lang="en">Neighbourhood Health England</label>
+      <item>
+        <label xml:lang="en">1 Invariant Business Architecture</label>
+        <item>
+          <label xml:lang="en">Value Streams</label>
+          <item identifierRef="VS-01"/>
+          <item identifierRef="VS-02"/>
+          <item identifierRef="VS-03"/>
+          <item identifierRef="VS-04"/>
+          <item identifierRef="VS-05"/>
+          <item identifierRef="VS-06"/>
+          <item identifierRef="VS-07"/>
+        </item>
+        <item>
+          <label xml:lang="en">Capabilities</label>
+          <item identifierRef="CAP-01"/>
+          <item identifierRef="CAP-02"/>
+          <item identifierRef="CAP-03"/>
+          <item identifierRef="CAP-04"/>
+          <item identifierRef="CAP-05"/>
+          <item identifierRef="CAP-06"/>
+          <item identifierRef="CAP-07"/>
+          <item identifierRef="CAP-08"/>
+          <item identifierRef="CAP-09"/>
+          <item identifierRef="CAP-10"/>
+          <item identifierRef="CAP-11"/>
+          <item identifierRef="CAP-12"/>
+          <item identifierRef="CAP-13"/>
+          <item identifierRef="CAP-14"/>
+          <item identifierRef="CAP-15"/>
+        </item>
+        <item>
+          <label xml:lang="en">Information Concepts</label>
+          <item identifierRef="INF-01"/>
+          <item identifierRef="INF-02"/>
+          <item identifierRef="INF-03"/>
+          <item identifierRef="INF-04"/>
+          <item identifierRef="INF-05"/>
+          <item identifierRef="INF-06"/>
+          <item identifierRef="INF-07"/>
+          <item identifierRef="INF-08"/>
+          <item identifierRef="INF-09"/>
+          <item identifierRef="INF-10"/>
+          <item identifierRef="INF-11"/>
+          <item identifierRef="INF-12"/>
+          <item identifierRef="INF-13"/>
+          <item identifierRef="INF-14"/>
+          <item identifierRef="INF-15"/>
+          <item identifierRef="INF-16"/>
+          <item identifierRef="INF-17"/>
+          <item identifierRef="INF-18"/>
+          <item identifierRef="INF-19"/>
+          <item identifierRef="INF-20"/>
+          <item identifierRef="INF-21"/>
+          <item identifierRef="INF-22"/>
+        </item>
+        <item>
+          <label xml:lang="en">Digital Services</label>
+          <item identifierRef="SVC-01"/>
+          <item identifierRef="SVC-02"/>
+          <item identifierRef="SVC-03"/>
+          <item identifierRef="SVC-04"/>
+          <item identifierRef="SVC-05"/>
+          <item identifierRef="SVC-06"/>
+          <item identifierRef="SVC-07"/>
+          <item identifierRef="SVC-08"/>
+        </item>
+        <item>
+          <label xml:lang="en">Control Requirements</label>
+          <item identifierRef="REQ-01"/>
+          <item identifierRef="REQ-02"/>
+          <item identifierRef="REQ-03"/>
+          <item identifierRef="REQ-04"/>
+          <item identifierRef="REQ-05"/>
+          <item identifierRef="REQ-06"/>
+          <item identifierRef="REQ-07"/>
+          <item identifierRef="REQ-08"/>
+          <item identifierRef="REQ-09"/>
+          <item identifierRef="REQ-10"/>
+          <item identifierRef="REQ-11"/>
+        </item>
+      </item>
+      <item>
+        <label xml:lang="en">2 Organisation and Contract Topology</label>
+        <item>
+          <label xml:lang="en">Roles</label>
+          <item identifierRef="ROL-ICB"/>
+          <item identifierRef="ROL-HWB"/>
+          <item identifierRef="ROL-MNP"/>
+          <item identifierRef="ROL-SNP"/>
+          <item identifierRef="ROL-INT"/>
+          <item identifierRef="ROL-GP"/>
+          <item identifierRef="ROL-PCN"/>
+          <item identifierRef="ROL-LA"/>
+          <item identifierRef="ROL-PROV"/>
+          <item identifierRef="ROL-IHO"/>
+        </item>
+        <item>
+          <label xml:lang="en">Contract Instruments</label>
+          <item identifierRef="CON-GMS"/>
+          <item identifierRef="CON-DES"/>
+          <item identifierRef="CON-SNP"/>
+          <item identifierRef="CON-MNP"/>
+          <item identifierRef="CON-SUB"/>
+          <item identifierRef="CON-EXIST"/>
+          <item identifierRef="CON-LA"/>
+        </item>
+      </item>
+      <item>
+        <label xml:lang="en">3 Contracting Options</label>
+        <item identifierRef="OPT-A"/>
+        <item identifierRef="OPT-B"/>
+        <item identifierRef="OPT-C"/>
+        <item identifierRef="OPT-D"/>
+      </item>
+    </item>
+  </organizations>
+  <propertyDefinitions>
+    <propertyDefinition identifier="nprop-1" type="string"><name xml:lang="en">Layer</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-2" type="string"><name xml:lang="en">Variability</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-3" type="string"><name xml:lang="en">Consultation Axis</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-4" type="string"><name xml:lang="en">Contract position</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-5" type="string"><name xml:lang="en">Control of resources</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-6" type="string"><name xml:lang="en">Locus of accountability for outcomes</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-7" type="string"><name xml:lang="en">Where local clinical leadership sits</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-8" type="string"><name xml:lang="en">Scale capabilities: analytics, 24/7 cover, specialist pools</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-9" type="string"><name xml:lang="en">Provider resilience and fill-in</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-10" type="string"><name xml:lang="en">Information and platform responsibility</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-11" type="string"><name xml:lang="en">Assurance implication for the ICB</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-12" type="string"><name xml:lang="en">Concentration and market risk</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-13" type="string"><name xml:lang="en">Principal architectural weakness</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-14" type="string"><name xml:lang="en">Transition position</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-15" type="string"><name xml:lang="en">Contracting Option</name></propertyDefinition>
+    <propertyDefinition identifier="nprop-16" type="string"><name xml:lang="en">Option Name</name></propertyDefinition>
+  </propertyDefinitions>
+</model>
